@@ -1,0 +1,18 @@
+# CPU (Windows/Linux). A roda pré-compilada 0.3.2 evita precisar de compilador
+# e do AVX512 que as rodas mais recentes exigem. No Colab com GPU, instala o
+# llama-cpp-python como indicado no README.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+--only-binary=llama-cpp-python
+
+torch
+transformers>=4.40
+sentencepiece
+huggingface_hub
+datasets
+numpy
+pandas
+scikit-learn
+matplotlib
+tqdm
+streamlit
+llama-cpp-python==0.3.2
