@@ -1,0 +1,13 @@
+{
+  "n": 200,
+  "gold_irony_rate": 0.4,
+  "pred_irony_rate": 0.615,
+  "precision_irony": 0.5853658536585366,
+  "recall_irony": 0.9,
+  "f1_irony_class": 0.7093596059113301,
+  "f1_baseline_flag_all": 0.5714285714285714,
+  "f1_macro": 0.7049336100622641,
+  "accuracy": 0.705,
+  "latency_ms": 5330.429339500007,
+  "note": "tweet_eval irony é em inglês: mede a capacidade do LLM, não o PT."
+}

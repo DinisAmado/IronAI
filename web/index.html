@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascata local de sentimento</title>
+<style>
+/* Sem fontes, scripts ou imagens externas: tudo funciona offline. */
+:root{
+  --bg:#f5f6fa; --card:#ffffff; --text:#151a24; --muted:#667085; --border:#e4e7ee;
+  --accent:#4f46e5; --accent-soft:#eef0ff;
+  --neg:#d92d20; --neg-soft:#fdecea; --neu:#667085; --neu-soft:#eef0f4; --pos:#12a150; --pos-soft:#e6f6ec;
+  --warn:#b54708; --warn-soft:#fff4e5; --track:#e9ecf3;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.05);
+  --radius:14px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1117; --card:#161b26; --text:#e8ebf2; --muted:#98a2b3; --border:#263043;
+    --accent:#8b8cff; --accent-soft:#1d2140;
+    --neg:#f97066; --neg-soft:#3a1c1c; --neu:#98a2b3; --neu-soft:#222a39; --pos:#4ade80; --pos-soft:#14301f;
+    --warn:#fdb022; --warn-soft:#33260d; --track:#222a39; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1117; --card:#161b26; --text:#e8ebf2; --muted:#98a2b3; --border:#263043;
+  --accent:#8b8cff; --accent-soft:#1d2140;
+  --neg:#f97066; --neg-soft:#3a1c1c; --neu:#98a2b3; --neu-soft:#222a39; --pos:#4ade80; --pos-soft:#14301f;
+  --warn:#fdb022; --warn-soft:#33260d; --track:#222a39; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:26px 20px 56px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+h1{font-size:1.5rem;margin:0;letter-spacing:-.015em}
+.sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--border);
+  border-radius:999px;background:var(--card);font-size:.8rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--pos)} .dot.off{background:var(--warn)}
+button{font:inherit;color:inherit;cursor:pointer}
+.ghost{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:5px 11px;font-size:.8rem;color:var(--muted)}
+.ghost:hover{border-color:var(--accent);color:var(--text)}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--track);border-radius:12px;margin-bottom:18px}
+.tab{border:0;background:transparent;padding:8px 18px;border-radius:9px;font-weight:600;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card + .card, .grid + .card, .card + .grid{margin-top:16px}
+.grid > .card{margin-top:0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+label.cap{display:block;font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+textarea{width:100%;min-height:104px;resize:vertical;padding:12px 14px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font:inherit;line-height:1.5}
+textarea:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-top:16px}
+.row > div{flex:1 1 240px}
+.theta{display:flex;align-items:center;gap:12px}
+.theta output{min-width:3.2ch;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:8px 14px;font-size:.88rem;cursor:pointer;color:var(--muted);background:var(--bg)}
+.seg input:checked + label{background:var(--accent);color:#fff;font-weight:600}
+.seg input:focus-visible + label{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{color:var(--muted);font-size:.8rem;margin-top:6px}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.primary{border:0;background:var(--accent);color:#fff;padding:10px 22px;border-radius:10px;font-weight:700}
+.primary:disabled{opacity:.6;cursor:progress}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--text)}
+.chip:hover{border-color:var(--accent)}
+.chip small{color:var(--muted);margin-left:6px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600}
+.neg{background:var(--neg-soft);color:var(--neg)} .neu{background:var(--neu-soft);color:var(--neu)} .pos{background:var(--pos-soft);color:var(--pos)}
+.t1{background:var(--accent-soft);color:var(--accent)} .t2{background:var(--warn-soft);color:var(--warn)}
+.big{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:2px 0 6px}
+.k{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.kv{display:flex;flex-direction:column;gap:6px}
+.meter{position:relative;height:12px;background:var(--track);border-radius:999px;margin:26px 0 8px}
+.meter-fill{height:100%;border-radius:999px;background:var(--accent)}
+.meter-theta{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--text);opacity:.75}
+.meter-theta span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.72rem;white-space:nowrap;color:var(--text)}
+.bars{display:grid;gap:9px;margin-top:6px}
+.bar{display:grid;grid-template-columns:78px 1fr 48px;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{height:10px;background:var(--track);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px}
+.bar .fill.neg{background:var(--neg)} .bar .fill.neu{background:var(--neu)} .bar .fill.pos{background:var(--pos)}
+.bar .fill.t1{background:var(--accent)} .bar .fill.llm{background:var(--warn)} .bar .fill.casc{background:var(--pos)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.aspects{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:.88rem;margin-top:14px}
+.warn{background:var(--warn-soft);color:var(--warn)}
+details{margin-top:12px} summary{cursor:pointer;color:var(--muted);font-size:.88rem}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;overflow:auto;font-size:.8rem}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--border);border-top-color:var(--accent);
+  border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spin{animation:none}}
+.metric .num{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.delta{font-size:.82rem;font-weight:600}
+.up{color:var(--pos)} .down{color:var(--neg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--muted);font-size:12px}
+svg .gl{stroke:var(--border);stroke-width:1}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600} th:first-child,td:first-child{text-align:left}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.9rem}
+dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
+.seg2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg2 button{border:1px solid var(--border);background:var(--card);padding:7px 14px;border-radius:999px;font-size:.86rem;color:var(--muted)}
+.seg2 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+h2{font-size:1.1rem;margin:0 0 12px} h3{font-size:.95rem;margin:0 0 10px}
+.cap2{color:var(--muted);font-size:.8rem;margin-top:6px}
+footer{margin-top:28px;color:var(--muted);font-size:.8rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Cascata local de sentimento</h1>
+      <div class="sub">Português · classificador pequeno + LLM local · sem Internet</div>
+    </div>
+    <div class="tools">
+      <span class="pill" title="Todos os modelos correm neste computador"><span class="dot on"></span>Local · <span id="host"></span></span>
+      <span class="pill" id="llmPill"><span class="dot" id="llmDot"></span><span id="llmTxt">LLM</span></span>
+      <button class="ghost" id="warm" hidden>Carregar LLM agora</button>
+      <button class="ghost" id="theme" aria-label="Alternar tema">Tema</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabA" aria-selected="true">Analisar texto</button>
+    <button class="tab" role="tab" id="tabR" aria-selected="false">Resultados da avaliação</button>
+  </div>
+
+  <!-- ANALISAR -->
+  <section id="viewA">
+    <div class="card">
+      <label class="cap" for="text">Texto</label>
+      <textarea id="text" placeholder="Escreve um comentário, tweet ou notícia em português…"></textarea>
+      <div class="chips" id="chips" aria-label="Exemplos"></div>
+      <div class="row">
+        <div>
+          <label class="cap" for="theta">Limiar θ de confiança do Tier 1</label>
+          <div class="theta"><input id="theta" type="range" min="0.40" max="0.99" step="0.01" value="0.80"><output id="thetaOut">0,80</output></div>
+          <div class="hint">Abaixo deste valor, o texto escala para o LLM.</div>
+        </div>
+        <div>
+          <span class="cap" id="modeCap">Modo do LLM</span>
+          <div class="seg" role="radiogroup" aria-labelledby="modeCap">
+            <input type="radio" name="mode" id="m0" value="indep" checked><label for="m0">Independente</label>
+            <input type="radio" name="mode" id="m1" value="hint"><label for="m1">Revisor</label>
+          </div>
+          <div class="hint">Revisor: o LLM vê a previsão e a confiança do Tier 1.</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="go">Analisar</button>
+        <span class="hint" id="busyNote"></span>
+      </div>
+    </div>
+    <div id="out" aria-live="polite"></div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section id="viewR" hidden>
+    <div class="seg2" id="dsSel"></div>
+    <div id="dsOut"></div>
+    <div id="ironyOut"></div>
+  </section>
+
+  <footer>Tudo corre localmente: modelos, dados e esta página. Nenhum pedido sai deste computador.</footer>
+</div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const fmt = (x, d = 3) => Number(x).toFixed(d).replace(".", ",");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAMES = {negative: "Negativo", neutral: "Neutro", positive: "Positivo"};
+const CLS = {negative: "neg", neutral: "neu", positive: "pos"};
+const ORDER = ["negative", "neutral", "positive"];
+const state = {llm: false, theta: 0.8};
+const EXAMPLES = [
+  ["Que maravilha, mais uma vez a internet falhou mesmo na hora da videochamada.", "irónico"],
+  ["O professor explicou tudo com muita calma, fiquei finalmente a perceber a matéria.", "positivo"],
+  ["Não gostei nada do filme, perdi duas horas da minha vida.", "negativo"],
+  ["O supermercado fecha às 20h aos domingos.", "neutro"],
+  ["Excelente serviço, só esperei duas horas pela minha mesa.", "irónico"],
+];
+
+/* ---------- utilitários ---------- */
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : undefined);
+  let data = null;
+  try { data = await r.json(); } catch (e) { /* resposta sem JSON */ }
+  if (!r.ok) throw new Error((data && data.error) || ("Erro " + r.status));
+  return data;
+}
+const ms = v => v < 1000 ? Math.round(v) + " ms" : fmt(v / 1000, 1) + " s";
+function pFmt(p) {
+  if (p >= 0.001) return fmt(p, 3);
+  const [m, e] = p.toExponential(1).split("e");
+  return fmt(m, 1) + "×10<sup>" + parseInt(e, 10) + "</sup>";
+}
+
+/* ---------- tema ---------- */
+(function theme() {
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem("tema"); } catch (e) { /* sem armazenamento */ }
+  if (saved) root.dataset.theme = saved;
+  $("#theme").onclick = () => {
+    const dark = getComputedStyle(root).colorScheme === "dark";
+    const next = dark ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("tema", next); } catch (e) { /* ignorar */ }
+    if (typeof RES !== "undefined" && RES && RES.datasets.length) renderDs(RES.datasets[CUR]);
+  };
+})();
+$("#host").textContent = location.host || "ficheiro local";
+
+/* ---------- estado do servidor ---------- */
+async function refreshStatus() {
+  try {
+    const s = await api("/api/status");
+    state.llm = s.llm_loaded;
+    $("#llmDot").className = "dot " + (s.llm_loaded ? "on" : "off");
+    $("#llmTxt").textContent = s.llm_loaded ? "LLM em memória" : "LLM por carregar";
+    $("#warm").hidden = s.llm_loaded;
+  } catch (e) {
+    $("#llmTxt").textContent = "servidor indisponível";
+  }
+}
+$("#warm").onclick = async () => {
+  const b = $("#warm"); b.disabled = true; b.textContent = "A carregar…";
+  try { await api("/api/warmup", {}); } catch (e) { /* o estado mostra o resultado */ }
+  b.disabled = false; b.textContent = "Carregar LLM agora"; refreshStatus();
+};
+
+/* ---------- separadores ---------- */
+function show(tab) {
+  const a = tab === "A";
+  $("#viewA").hidden = !a; $("#viewR").hidden = a;
+  $("#tabA").setAttribute("aria-selected", a); $("#tabR").setAttribute("aria-selected", !a);
+  if (!a) loadResults();
+}
+$("#tabA").onclick = () => show("A");
+$("#tabR").onclick = () => show("R");
+
+/* ---------- analisar ---------- */
+$("#chips").innerHTML = EXAMPLES.map((e, i) => `<button class="chip" data-i="${i}" type="button">${esc(e[0].slice(0, 42))}…<small>${e[1]}</small></button>`).join("");
+$("#chips").onclick = ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  $("#text").value = EXAMPLES[b.dataset.i][0]; $("#text").focus();
+};
+$("#theta").oninput = e => { $("#thetaOut").textContent = fmt(e.target.value, 2); };
+$("#text").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyze(); });
+$("#go").onclick = analyze;
+
+function setBusy(on) {
+  $("#go").disabled = on;
+  $("#busyNote").innerHTML = on
+    ? '<span class="spin"></span>A analisar…' + (state.llm ? "" : " Se o texto escalar, a primeira chamada ao LLM demora mais porque o modelo é carregado.")
+    : "";
+}
+async function analyze() {
+  const text = $("#text").value.trim();
+  if (!text) { $("#text").focus(); return; }
+  const theta = parseFloat($("#theta").value);
+  const hint = $("input[name=mode]:checked").value === "hint";
+  setBusy(true);
+  try {
+    renderResult(await api("/api/analyze", {text, theta, hint}), theta);
+  } catch (e) {
+    $("#out").innerHTML = `<div class="card note warn">Não foi possível analisar: ${esc(e.message)}</div>`;
+  } finally {
+    setBusy(false); refreshStatus();
+  }
+}
+
+function renderResult(r, theta) {
+  const escalou = r.tier === 2;
+  const probs = ORDER.map(c => `
+    <div class="bar"><span>${NAMES[c]}</span>
+      <div class="track"><div class="fill ${CLS[c]}" style="width:${(r.tier1_probs[c] * 100).toFixed(1)}%"></div></div>
+      <span>${fmt(r.tier1_probs[c], 2)}</span></div>`).join("");
+  let llm = "";
+  if (r.llm) {
+    const aspects = (r.llm.aspects || []).map(a =>
+      `<span class="tag ${CLS[a.polarity] || "neu"}">${esc(a.aspect)} · ${NAMES[a.polarity] || esc(a.polarity)}</span>`).join("") || '<span class="hint">sem aspetos</span>';
+    llm = `<div class="card">
+      <h2>Análise do LLM local</h2>
+      ${r.llm.error ? '<div class="note warn">O LLM não devolveu JSON válido, foi usada a resposta por omissão (neutro).</div>' : ""}
+      <p style="margin:0 0 10px">${esc(r.llm.analysis || "—")}</p>
+      <div class="k">Ironia</div>
+      <p style="margin:4px 0 10px"><span class="tag ${r.llm.irony ? "t2" : "neu"}">${r.llm.irony ? "Detetada" : "Não detetada"}</span></p>
+      <div class="k">Aspetos</div><div class="aspects">${aspects}</div>
+      <details><summary>JSON bruto</summary><pre>${esc(JSON.stringify(r.llm, null, 2))}</pre></details></div>`;
+  } else {
+    llm = `<div class="note">O LLM não foi chamado: a confiança do Tier 1 (${fmt(r.confidence, 2)}) chegou ao limiar θ=${fmt(theta, 2)}.
+      Sobe θ acima de ${fmt(r.confidence, 2)} para forçar a escalada.</div>`;
+  }
+  $("#out").innerHTML = `
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card kv"><span class="k">Sentimento</span><span class="big">${NAMES[r.label]}</span><span><span class="tag ${CLS[r.label]}">${esc(r.label)}</span></span></div>
+      <div class="card kv"><span class="k">Decidido por</span><span class="big">${escalou ? "Tier 2" : "Tier 1"}</span><span><span class="tag ${escalou ? "t2" : "t1"}">${escalou ? "LLM local" : "classificador"}</span></span></div>
+      <div class="card kv"><span class="k">Latência</span><span class="big">${ms(r.latency_ms)}</span><span class="hint">${escalou ? "inclui o LLM" : "só o classificador"}</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Confiança do Tier 1 contra o limiar</h3>
+        <div class="meter" role="img" aria-label="Confiança ${fmt(r.confidence, 2)}, limiar ${fmt(theta, 2)}">
+          <div class="meter-fill" style="width:${(r.confidence * 100).toFixed(1)}%"></div>
+          <div class="meter-theta" style="left:${(theta * 100).toFixed(1)}%"><span>θ ${fmt(theta, 2)}</span></div></div>
+        <div class="hint"><b>${fmt(r.confidence, 2)}</b> ${r.confidence >= theta ? "≥" : "<"} θ → ${escalou ? "escalou para o LLM" : "decidido pelo classificador"}</div></div>
+      <div class="card"><h3>Probabilidades do Tier 1</h3><div class="bars">${probs}</div></div>
+    </div>
+    <div style="margin-top:16px">${llm}</div>`;
+}
+
+/* ---------- gráficos SVG ---------- */
+function lineChart(o) {
+  const W = 520, H = 300, m = {l: 54, r: 14, t: 14, b: 44};
+  const xs = o.series.flatMap(s => s.pts.map(p => p[0]));
+  const ys = o.series.flatMap(s => s.pts.map(p => p[1])).concat((o.hlines || []).map(h => h.y));
+  let x0 = o.xDomain ? o.xDomain[0] : Math.min(...xs), x1 = o.xDomain ? o.xDomain[1] : Math.max(...xs);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = ((y1 - y0) || 0.05) * 0.14; y0 -= pad; y1 += pad;
+  const X = v => m.l + (v - x0) / ((x1 - x0) || 1) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / ((y1 - y0) || 1) * (H - m.t - m.b);
+  let g = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = y0 + (y1 - y0) * i / 4;
+    g += `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 2)}</text>`;
+  }
+  const xt = o.xTicks || 5;
+  for (let i = 0; i <= xt; i++) {
+    const v = x0 + (x1 - x0) * i / xt;
+    g += `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/><text x="${X(v)}" y="${H - m.b + 16}" text-anchor="middle">${o.xFmt(v)}</text>`;
+  }
+  let body = "";
+  (o.hlines || []).forEach(h => {
+    body += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.color}" stroke-width="2" stroke-dasharray="${h.dash}"/>`;
+  });
+  o.series.forEach(s => {
+    body += `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" points="${s.pts.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}"/>`;
+    body += s.pts.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.2" fill="${s.color}"/>`).join("");
+    if (s.mark) body += `<circle cx="${X(s.mark[0]).toFixed(1)}" cy="${Y(s.mark[1]).toFixed(1)}" r="7" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+  });
+  const axis = `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${o.xLabel}</text>
+    <text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
+  const legend = o.series.map(s => `<span><i style="border-color:${s.color}"></i>${s.name}</span>`).join("") +
+    (o.hlines || []).map(h => `<span><i style="border-color:${h.color};border-top-style:${h.dash.startsWith("2") ? "dotted" : "dashed"}"></i>${h.name}</span>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title)}">${g}${body}${axis}</svg><div class="legend">${legend}</div>`;
+}
+
+/* ---------- resultados ---------- */
+let RES = null, CUR = 0;
+const LABELS = {
+  pt_tweets: "Tweets PT · independente", pt_tweets_hint: "Tweets PT · revisor",
+  custom: "PT-PT sintético · independente", custom_hint: "PT-PT sintético · revisor",
+};
+async function loadResults() {
+  if (RES) return;
+  try { RES = await api("/api/results"); }
+  catch (e) { $("#dsOut").innerHTML = `<div class="card note warn">${esc(e.message)}</div>`; return; }
+  if (!RES.datasets.length) {
+    $("#dsOut").innerHTML = '<div class="card note">Ainda não há resultados. Corre: <code>python run.py sentiment --dataset pt --n 300</code></div>';
+    return;
+  }
+  $("#dsSel").innerHTML = RES.datasets.map((d, i) =>
+    `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(LABELS[d.tag] || d.tag)}</button>`).join("");
+  $("#dsSel").onclick = ev => { const b = ev.target.closest("button"); if (b) selectDs(+b.dataset.i); };
+  selectDs(0); renderIrony();
+}
+function selectDs(i) {
+  CUR = i;
+  document.querySelectorAll("#dsSel button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  renderDs(RES.datasets[i]);
+}
+function metric(label, val, extra) {
+  return `<div class="card metric"><div class="k">${label}</div><div class="num">${fmt(val)}</div>${extra || ""}</div>`;
+}
+function renderDs(d) {
+  const f1t = d.tier1.macro_f1, f1l = d.llm.macro_f1, f1c = d.cascade.macro_f1;
+  const dl = f1c - f1t;
+  const sweep = d.sweep || [];
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const accent = css("--accent"), muted = css("--muted"), text = css("--text");
+  const synth = d.tag.startsWith("custom")
+    ? '<div class="note warn" style="margin-bottom:16px">Conjunto sintético, gerado por um LLM, com 28% de textos irónicos (muito acima do texto real). Não é validação em texto real.</div>' : "";
+  let charts = "";
+  if (sweep.length) {
+    charts = `<div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>F1 macro em função de θ</h3>${lineChart({
+        title: "F1 macro em função do limiar θ", xLabel: "Limiar θ", yLabel: "F1 macro", xFmt: v => fmt(v, 1), xDomain: [0.4, 1], xTicks: 6,
+        series: [{name: "Cascata", color: accent, pts: sweep.map(r => [r.theta, r.macro_f1]), mark: [d.cascade.theta, f1c]}],
+        hlines: [{name: "Só Tier 1", y: f1t, color: muted, dash: "6 5"}, {name: "Só LLM", y: f1l, color: text, dash: "2 4"}],
+      })}<div class="cap2">O eixo vertical não começa em zero. A circunferência marca θ=${fmt(d.cascade.theta, 2)}.</div></div>
+      <div class="card"><h3>F1 macro em função dos textos escalados</h3>${lineChart({
+        title: "F1 macro em função da percentagem de textos escalados", xLabel: "Textos escalados para o LLM (%)", yLabel: "F1 macro",
+        xFmt: v => Math.round(v), xDomain: [0, 100], xTicks: 5,
+        series: [{name: "Cascata", color: accent, pts: sweep.map(r => [r.escalation_rate * 100, r.macro_f1])}],
+        hlines: [{name: "Só Tier 1", y: f1t, color: muted, dash: "6 5"}, {name: "Só LLM", y: f1l, color: text, dash: "2 4"}],
+      })}<div class="cap2">Comparável entre conjuntos, ao contrário da latência.</div></div></div>`;
+  }
+  let stats = "";
+  const an = d.analysis;
+  if (an) {
+    const c = an.cascade_minus_tier1, mc = an.mcnemar_tier1_vs_cascade, cp = an.complementarity_tier1_vs_llm;
+    const gi = an.by_gold_irony;
+    let irony = "";
+    if (gi) {
+      const grp = (nome, g) => `<div style="margin-bottom:12px"><div class="k" style="margin-bottom:6px">${nome} (n=${g.n})</div><div class="bars">
+        ${[["Tier 1", g.acc_tier1, "t1"], ["LLM", g.acc_llm, "llm"], ["Cascata", g.acc_cascade, "casc"]].map(([l, v, k]) => `
+        <div class="bar"><span>${l}</span><div class="track"><div class="fill ${k}" style="width:${(v * 100).toFixed(1)}%"></div></div><span>${fmt(v, 2)}</span></div>`).join("")}</div></div>`;
+      irony = `<div class="card"><h3>Exatidão por ironia real</h3>${gi.ironic ? grp("Irónicos", gi.ironic) : ""}${gi.non_ironic ? grp("Não irónicos", gi.non_ironic) : ""}</div>`;
+    }
+    stats = `<div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Estatística (θ=${fmt(d.cascade.theta, 2)})</h3><dl>
+        <dt>ΔF1 cascata − Tier 1</dt><dd>${c.delta >= 0 ? "+" : "−"}${fmt(Math.abs(c.delta))} [${fmt(c.ci95[0])} a ${fmt(c.ci95[1])}]</dd>
+        <dt>McNemar</dt><dd>só Tier 1 acerta: ${mc.only_tier1_right} · só cascata acerta: ${mc.only_cascade_right}<br>p = ${pFmt(mc.p_value)}</dd>
+        <dt>LLM corrige / estraga</dt><dd>${cp.llm_fixes_tier1_error} erros do Tier 1 / ${cp.llm_breaks_tier1_hit} acertos</dd>
+        <dt>Exatidão com encaminhamento perfeito</dt><dd>${fmt(cp.oracle_accuracy)}</dd></dl></div>${irony}</div>`;
+  }
+  const table = sweep.length ? `<details class="card" style="margin-top:16px"><summary>Tabela por θ</summary>
+    <table><thead><tr><th>θ</th><th>F1 macro</th><th>Exatidão</th><th>Escalados</th><th>Latência média</th></tr></thead><tbody>
+    ${sweep.map(r => `<tr><td>${fmt(r.theta, 2)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.accuracy)}</td><td>${fmt(r.escalation_rate * 100, 1)}%</td><td>${ms(r.latency_ms)}</td></tr>`).join("")}
+    </tbody></table></details>` : "";
+  $("#dsOut").innerHTML = `${synth}
+    <div class="row" style="margin:0 0 14px"><div><span class="tag ${d.mode === "reviser" ? "t2" : "t1"}">LLM ${d.mode === "reviser" ? "revisor" : "independente"}</span>
+      <span class="hint" style="margin-left:8px">n = ${d.n}</span></div></div>
+    <div class="grid g3">
+      ${metric("F1 macro · só Tier 1", f1t)}${metric("F1 macro · só LLM", f1l)}
+      ${metric("F1 macro · cascata θ=" + fmt(d.cascade.theta, 2), f1c,
+        `<div class="delta ${dl >= 0 ? "up" : "down"}">${dl >= 0 ? "+" : "−"}${fmt(Math.abs(dl))} vs Tier 1 · ${fmt(d.cascade.escalation_rate * 100, 0)}% escalados</div>`)}
+    </div>${charts}${stats}${table}`;
+}
+function renderIrony() {
+  const i = RES.irony;
+  if (!i) { $("#ironyOut").innerHTML = ""; return; }
+  $("#ironyOut").innerHTML = `<div class="card" style="margin-top:16px"><h2>Deteção de ironia (TweetEval, inglês, n=${i.n})</h2>
+    <div class="grid g3">${metric("F1 da classe irónica", i.f1_irony_class, `<div class="hint">baseline «tudo irónico»: ${fmt(i.f1_baseline_flag_all)}</div>`)}
+    ${metric("Precisão", i.precision_irony)}${metric("Recall", i.recall_irony, `<div class="hint">marca ${fmt(i.pred_irony_rate * 100, 1)}% como irónicos, reais ${fmt(i.gold_irony_rate * 100, 1)}%</div>`)}</div>
+    <div class="cap2">Mede a capacidade do LLM em inglês, não o português.</div></div>`;
+}
+
+refreshStatus();
+</script>
+</body>
+</html>

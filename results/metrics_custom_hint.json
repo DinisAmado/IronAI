@@ -1,0 +1,24 @@
+{
+  "n": 151,
+  "dataset": "custom_hint",
+  "llm_mode": "reviser",
+  "tier1_only": {
+    "macro_f1": 0.7044155332150601,
+    "accuracy": 0.7152317880794702,
+    "latency_ms": 27.4058039735099
+  },
+  "llm_only": {
+    "macro_f1": 0.8638657374865275,
+    "accuracy": 0.8609271523178808,
+    "latency_ms": 13406.912462251661
+  },
+  "cascade_default": {
+    "theta": 0.8,
+    "macro_f1": 0.8433148584621076,
+    "accuracy": 0.8410596026490066,
+    "escalation_rate": 0.423841059602649
+  },
+  "irony_flag_rate_all": 0.16556291390728478,
+  "irony_flag_rate_escalated": 0.3125,
+  "report_cascade_default": "              precision    recall  f1-score   support\n\n    negative       0.84      0.72      0.78        53\n     neutral       0.93      0.89      0.91        44\n    positive       0.78      0.93      0.85        54\n\n    accuracy                           0.84       151\n   macro avg       0.85      0.84      0.84       151\nweighted avg       0.85      0.84      0.84       151\n"
+}

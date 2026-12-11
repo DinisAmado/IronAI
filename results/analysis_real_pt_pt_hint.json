@@ -1,0 +1,81 @@
+{
+  "tag": "real_pt_pt_hint",
+  "n": 5,
+  "theta": 0.8,
+  "bootstrap_resamples": 1000,
+  "macro_f1": {
+    "tier1": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "llm": {
+      "value": 0.75,
+      "ci95": [
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    "cascade": {
+      "value": 0.75,
+      "ci95": [
+        0.3333333333333333,
+        1.0
+      ]
+    }
+  },
+  "cascade_minus_tier1": {
+    "delta": 0.75,
+    "ci95": [
+      0.3333333333333333,
+      1.0
+    ],
+    "note": "se o IC inclui 0, a diferença não é distinguível de ruído"
+  },
+  "mcnemar_tier1_vs_cascade": {
+    "only_tier1_right": 0,
+    "only_cascade_right": 3,
+    "p_value": 0.25
+  },
+  "complementarity_tier1_vs_llm": {
+    "both_right": 0,
+    "llm_fixes_tier1_error": 3,
+    "llm_breaks_tier1_hit": 0,
+    "both_wrong": 2,
+    "oracle_accuracy": 0.6
+  },
+  "recall_per_class": {
+    "tier1": {
+      "negative": 0.0,
+      "neutral": 0.0,
+      "positive": 0.0
+    },
+    "llm": {
+      "negative": 0.6,
+      "neutral": 0.0,
+      "positive": 0.0
+    },
+    "cascade": {
+      "negative": 0.6,
+      "neutral": 0.0,
+      "positive": 0.0
+    }
+  },
+  "by_llm_irony_flag": {
+    "flagged": 3,
+    "tier1_acc_flagged": 0.0,
+    "llm_acc_flagged": 1.0,
+    "tier1_acc_unflagged": 0.0,
+    "llm_acc_unflagged": 0.0
+  },
+  "by_gold_irony": {
+    "ironic": {
+      "n": 5,
+      "acc_tier1": 0.0,
+      "acc_llm": 0.6,
+      "acc_cascade": 0.6
+    }
+  }
+}

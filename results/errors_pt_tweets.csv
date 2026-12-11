@@ -1,0 +1,109 @@
+text,gold,tier1,tier1_conf,llm,llm_irony,cascade,escalated,llm_analysis
+Poquê que Namaria Braga tá com fantasia de coelho no #MaisVocê?,neutral,neutral,0.514,negative,True,negative,True,Elogio sarcástico para criticar a fantasia de Namaria Braga.
+Drauzio Varella dizendo que teve mulheres pacientes no presídio com 28 anos com 10 filhos #ConversaComBial,neutral,neutral,0.8,negative,True,negative,True,Elogio sarcástico para criticar a situação.
+"Pessoas que gravam video com a #AltasHoras, por quê?",negative,negative,0.528,neutral,False,neutral,True,"Pergunta curiosa, sem opinião."
+Triste pelo Victor mas feliz pela YUKO #MasterChefBR,neutral,neutral,0.439,positive,True,positive,True,Contradição entre o sentido literal e o pretendido.
+#MasterChefBR eu quero a prova de repescagem,neutral,neutral,0.784,positive,False,positive,True,Apelo emocional e expectativa para a prova de repescagem.
+Guilherme Arantes só tem hino #Encontro,positive,positive,0.529,neutral,False,neutral,True,"Frase informativa, sem opinião do autor."
+se fosse eu eu ia fazer macarrão com sardinha enlatada kkkkkkkk #MasterChefBr,neutral,neutral,0.62,positive,False,positive,True,Humor sem contradição entre o literal e o pretendido.
+Acho a Juliana Paes um pouco parecida com a Mila Kunis  #VídeoShowAoVivo,neutral,neutral,0.661,positive,False,positive,True,Elogio comparativo entre duas atrizes.
+A PAOLA SOU EU  #MasterChefBR,neutral,neutral,0.569,positive,True,positive,True,Elogio sarcástico usando um hashtag do programa de culinária.
+Esse Oswald de Andrade passava o rodo hein #TheNoite,positive,neutral,0.584,negative,True,negative,True,Elogio sarcástico a Oswald de Andrade.
+Bem na hora de ver meu bb no #encontro  👑💙,positive,positive,0.779,negative,True,negative,True,Elogio sarcástico para criticar o uso de hashtags.
+Ja que nao eh o leo que sai hoje espero que seja a mirian #MasterChefBR,negative,neutral,0.651,positive,False,positive,True,"Elogio implícito a Mirian, sem contradição."
+"#Encontro.  Tá tudo azul, com essa moça.  Hahahaha!",neutral,positive,0.738,positive,False,positive,True,Expressão de humor sem ironia.
+"Fátima, expulsa esse machista, PF!? O Twitter agradece! #Encontro",negative,negative,0.408,positive,False,positive,True,"Sugestão de ação e tom de apoio à vítima, sem ironia."
+Eu achava que todo mundo comia miudos. Minha família deve ser anormal! @user #MasterChefBR,neutral,negative,0.881,negative,True,negative,False,Elogio sarcástico para criticar a famílias.
+O que a Dilma tá fzd no programa ? #Encontro,neutral,neutral,0.763,negative,False,negative,True,"Queixa sobre a Dilma, sem contradição."
+#MaisVocê @user vem de pônei segunda feira,neutral,neutral,0.745,negative,True,negative,True,Sarcasmo implícito para criticar a falta de compromisso do usuário @user.
+@user #MasterChefBR começou! Junto com o jogo da liberta e gsw x spurs. Que terça.,positive,positive,0.675,neutral,False,neutral,True,"Post de uma terça-feira, sem opinião clara."
+"Xande de Pilares é a cara do Thaíde e vice-versa, né? Haha #Encontro",neutral,neutral,0.562,positive,False,positive,True,Humor sem contradição clara.
+O @user não vai ter problema em fazer filme de terror depois de hj 😂😂😂😂😂😂😂😂😂😂😂 #TheNoite,negative,neutral,0.553,positive,False,positive,True,Humor sem contradição entre o literal e o pretendido.
+A Taís Araújo mandou brigadeiros pra Ana Maria kkkkk #MaisVoce,neutral,neutral,0.693,positive,False,positive,True,Humor sem contradição entre o literal e o pretendido.
+miriam tá chegando no nível fernando de vilão de masterchef #MasterChefBR,neutral,negative,0.568,negative,True,negative,True,Elogio sarcástico comparando Miriam Veloso a Fernando de Vilão.
+Estava perdendo o Padre Fabio de Melo na #ConversaComBial,negative,negative,0.714,positive,False,positive,True,Elogio implícito ao programa de televisão.
+#VideoShowAoVivo Desculpe chequei e tá certo foram 23 anos abs,neutral,neutral,0.774,negative,True,negative,True,Elogio sarcástico para criticar a idade do autor.
+"@user você não sabe fazer nada, então... qualquer coisa que tu pegar é novo. #MasterChefBR",neutral,neutral,0.505,negative,True,negative,True,Sarcasmo e queixa contra o autor.
+#thenoite pode preparar o papel higiênico que @user se borrou todo 😂,neutral,neutral,0.441,positive,False,positive,True,"Humor leve, sem contradição."
+Enquanto uma chora pela saída do Vitor a outra chora por ela mesma. É a vida né #MasterChefBR,negative,negative,0.549,neutral,False,neutral,True,Comentário sobre a rivalidade entre participantes de um programa de TV.
+"#MasterChefBR não era o dougras 🎶 !!!! Era a Mirian, que não soube fazer nem uma farofa d'água (ou pirão de Louro).",neutral,negative,0.62,negative,True,negative,True,Elogio sarcástico para criticar Mirian.
+O cabelo arrepiado kkkkk 😂 #videoshowaovivo,neutral,neutral,0.412,positive,False,positive,True,Humor sem contradição entre o literal e o pretendido.
+Tchau Victor B. É obvio que vc vai sair. #MasterChefBR,neutral,negative,0.876,negative,False,negative,False,Tom de despedida e expectativa negativa.
+"SEGURA O TCHAN,AMARRA O TCHAN #AltasHoras",neutral,neutral,0.5,positive,False,positive,True,"Uso de hashtags para expressar entusiasmo, sem ironia."
+As senhoras tão se achando as SABIDONAS do ferro de passar. Kkkkkk #maisvoce,negative,negative,0.668,positive,False,positive,True,Tom de humor sem ironia.
+"""vc foi casada?"" ""não"" ""ta ai o segredo da saúde toda"" EU KKKKKKKKKK #Encontro",neutral,neutral,0.78,positive,False,positive,True,Humor sem contradição clara.
+#VideoShowAoVivo morta q faço aniversário no msm dia do otaaa,positive,negative,0.788,negative,True,negative,True,Contradição entre o sentido literal e o pretendido.
+Realmente tesão não mata! Sobrevivi ao ver a @user cozinhando na cozinha do #MasterChefBr ... 😍😂,positive,positive,0.745,negative,True,negative,True,Elogio sarcástico para criticar a ação de cozinhamento.
+Falta um tico de confiança nesse Fernando #MasterChefBR,neutral,negative,0.804,negative,False,negative,False,Queixa sobre a confiança em um participante do programa de culinária.
+Mexeu no peso do homem scr #MasterChefBR,neutral,negative,0.874,negative,True,negative,False,Elogio sarcástico para criticar a mudança no peso do participante do MasterChef.
+"Eu: vou dormir cedo que terei uma manhã cheia! Também eu: aí meu deus, hoje tem #MasterChefBR",positive,positive,0.493,negative,True,negative,True,Elogio sarcástico para criticar a declaração do outro.
+QUE AFLIÇÃO mas pelo menos Vitor B terminou o prato 🙌🏻 #MasterChefBR,negative,positive,0.468,positive,True,positive,True,Elogio sarcástico para criticar a aflição.
+Como assim Serginho tá beijando uma mulher? Eu achava que era do vale #altashoras,neutral,negative,0.664,negative,True,negative,True,Contradição entre o literal e o pretendido (sarcasmo).
+ai mds é agora #MasterChefBR,positive,neutral,0.478,negative,False,negative,True,Expressão de frustração ou descontentamento.
+eu sou pau rodado kkkj #VideoShowAoVivo,neutral,neutral,0.723,positive,False,positive,True,Expressão de humor sem ironia.
+"#VideoShowAoVivo Na minha Terra em Belém do São Francisco, o munguzá salgado se chama ""uiuiui"". Forte abraço",neutral,neutral,0.733,positive,False,positive,True,"Expressão de entusiasmo e localização, sem ironia."
+Todo mundo segurando @user  🕺🕺🕺 #AltasHoras,neutral,neutral,0.589,positive,False,positive,True,Expressão de apoio e entusiasmo.
+Seja gestor de sua própria mente... Augusto Cury  #ConversaComBial,neutral,neutral,0.697,positive,False,positive,True,Elogio implícito ao autor Augusto Cury.
+"""É muito fácil acabar com a reputação de alguém"" #Encontro",neutral,negative,0.768,negative,True,negative,True,Sentimento negativo contra a ação proposta.
+"Eu iria preferir fazer a sardinha em lata, com toda certeza! #MasterChefBR",neutral,neutral,0.564,negative,True,negative,True,Elogio sarcástico para criticar a sardinha em lata.
+A Ana arrasou! Parecia a mais perdida #MasterChefBR,positive,positive,0.742,negative,True,negative,True,Elogio sarcástico para criticar a competência da Ana.
+#MasterChefBR Léo tacou uma maldição sinistra ali,neutral,negative,0.925,negative,True,negative,False,Elogio sarcástico para criticar Léo.
+"Comecem a arrotar mortadela, o #thenoite está no ar! XD",neutral,positive,0.57,positive,False,positive,True,Expressão de humor sem ironia.
+"Ver o Cumpadre Washington dá vontade de dizer ""tutututu pá!"" #eotchannoaltashoras #altashoras",positive,neutral,0.341,negative,True,negative,True,Elogio sarcástico para criticar o personagem.
+@user para presidente do Brasil!  #ConversaComBial #CarênciaPolítica,positive,neutral,0.527,neutral,False,neutral,True,"Invocação a um líder político, sem opinião."
+CADÊEEEEEEEE #DomingoLegal,negative,neutral,0.604,positive,False,positive,True,Expressão de entusiasmo e expectativa para o fim de semana.
+Vou ver pela primeira vez #ConversaComBial,neutral,positive,0.623,positive,False,positive,True,Elogio implícito ao apresentador Bial.
+O @user tá de volta #VideoShowAoVivo,neutral,neutral,0.676,positive,False,positive,True,Elogio implícito para o usuário.
+"E agora? #ConversacomBial com o melhor, o Padre Fabio ou ver quem saiu no #MasterChef",neutral,neutral,0.799,positive,False,positive,True,"Invocação de opinião entre duas opções, sem contradição."
+#Encontro Põe o celular no silencioso vc TÁ AO VIVO ou então desliga isso,negative,neutral,0.837,negative,False,neutral,False,Reclamação sobre a interferência do celular durante o evento.
+"#MasterChefBR time azul deu água na boca!! Frango recheado com espinafre, delícia!!!!",positive,positive,0.773,negative,True,negative,True,Elogio sarcástico para criticar o prato.
+#masterchefbr hoje vai ter só proteína ein gente,neutral,neutral,0.576,positive,False,positive,True,Exagero ou humor sem ironia.
+#AltasHoras   bora que tem pra hoje ..,neutral,positive,0.548,negative,True,negative,True,Elogio sarcástico para criticar o uso de hashtags.
+@user @user @user Né non? Kkkkkkk abusados mesmo #MasterChefBR,neutral,negative,0.844,positive,False,negative,False,"Tom irônico e humorístico, mas não há uma contradição clara entre o sentido literal e o pretendido."
+Papão bicampeão no #AltasHoras 👏💙,positive,positive,0.797,negative,True,negative,True,Elogio sarcástico para criticar o papão.
+"Quando a gente pensa q o @user  não pode ser mais ridículo, ele vem com o funk gospel​. kkkkkkkkk #TheNoite",negative,negative,0.445,positive,False,positive,True,Humor sem contradição clara.
+#VideoShowAoVivo manda um abraço pra minha MÃE no Maranhão que está passando um momento difícil,neutral,negative,0.547,positive,False,positive,True,Expressão de solidariedade e apoio.
+#ConversaComBial com o Padre Fabio de Melo 👏🏽👏🏽😃🙏🏽  @user,neutral,positive,0.711,positive,False,positive,True,Elogio implícito ao Padre Fabio de Melo.
+"Nem vou poder gritar quando passar o clipe, tá cheio de gente aqui em casa 😂 #DomingoLegal",negative,negative,0.673,positive,False,positive,True,"Expressão de humor, sem contradição."
+todos os meus favoritos na prova de eliminação #MasterChefBR,negative,positive,0.697,positive,False,positive,True,Elogio sincero aos participantes.
+meninas que vão acordar amanhã 05am mas tão aqui ainda me add #MasterChefBR,neutral,neutral,0.794,negative,True,negative,True,Contradição entre o sentido literal e o pretendido (adicionar a um concurso de culinária às 5h da manhã)
+"Esse ""tchauzinho"" do Ultraje aí KKK'  #TheNoite",neutral,neutral,0.52,positive,False,positive,True,Tom de humor sem ironia.
+E esse cabelo maravilhoso da Vanessa da Mata? #altashoras,positive,positive,0.661,negative,True,negative,True,Elogio sarcástico.
+@user @user @user Bom dia Xande #Encontro,neutral,positive,0.549,positive,False,positive,True,"Uso de hashtags para expressar entusiasmo, sem ironia."
+E a vontade de comer essa massa! Socorro! #MasterChefBR,positive,negative,0.508,negative,True,negative,True,Elogio sarcástico para criticar a massa.
+"Você que só critica Augusto Cury, o que vc fez ou tem feito pela saúde mental e emocional do país e do mundo? #ConversaComBial #AugustoCury",positive,negative,0.495,negative,False,negative,True,Queixa implícita sobre Augusto Cury.
+Tô muito sentimental hj ainda mais assistindo #altashoras,neutral,negative,0.932,positive,False,negative,False,Expressão de emoção sem ironia.
+meu prato seria miojo com sardinha e vcs #MasterChefBR,neutral,neutral,0.691,negative,True,negative,True,Elogio sarcástico para criticar a comida.
+Yuko maior tailandesa que voce respeita #FicaYuko  #MasterChefBR,positive,positive,0.721,neutral,False,neutral,True,"Apelo social com hashtag, sem opinião explícita."
+Vamos Debora e Yuko #MasterChefBR,neutral,positive,0.52,positive,False,positive,True,Elogio implícito aos participantes do programa de culinária.
+Será q a Miriam vai ficar mais hulmidona agora?   #MasterChefBR,neutral,negative,0.561,positive,True,positive,True,"Tom irônico, sugerindo que Miriam ficará mais hulmidona (provavelmente mais hiperativa ou entusiasmada)."
+Queria ter essa coragem para pintar o cabelo de colorido #MaisVoce,neutral,neutral,0.519,negative,True,negative,True,Elogio sarcástico para criticar a coragem.
+"ALIMENTO TERMOGÊNICO NÃO EXISTE, GENTE. #MasterChefBR",neutral,negative,0.755,negative,True,negative,True,Sarcasmo para criticar a falta de conhecimento dos espectadores.
+Tô ansioso por hoje. Será que o leonardo sairá? #MasterChefBR,neutral,neutral,0.547,positive,False,positive,True,Esperança e curiosidade sobre o desempenho de um participante.
+Nunca tinha pensado com o Nabby 😮 #Encontro,neutral,positive,0.617,positive,False,positive,True,Expressão de surpresa ou entusiasmo.
+Vanessa da Mata acabou com a fofurice do parto da mala da Bela Gil kkkkkk #AltasHoras,negative,positive,0.547,positive,False,positive,True,Tom de humor sem contradição clara.
+"#VideoShowAoVivo convenhamos, a Cibele é muito fresca. Ritinha é linda e espontânea.",negative,positive,0.908,positive,True,positive,False,Elogio sarcástico para criticar a frescura da Cibele.
+Querem evitar ser vítima de abuso. Mas e cm se evita q novos abusadores surjam? Ser um abusador tem uma causa. Temos q trata-la!!  #Encontro,neutral,negative,0.72,positive,False,positive,True,Apelação à conscientização sem ironia.
+"Patê de sardinha bem temperada com salcinha e cebola no pão de forma, não falha. #MasterChefBR",neutral,positive,0.532,positive,False,positive,True,Elogio positivo à receita de patê.
+#encontro o rapaz do casal (com diferença de idade) parece demais o Johnny Deep.,neutral,neutral,0.443,negative,True,negative,True,Elogio sarcástico para criticar a imagem do ator.
+Se fosse eu ali sozinha com td esse povo olhando fixamente pra mim já teria deixado essas panela cair td no chão #MasterChefBR,neutral,negative,0.821,negative,False,negative,False,Queixa e humor negativo.
+Vivian n ganhou o #BBB17 Vitor B saiu terça-feira do #MasterChefBR Nadessa saiu hj do #PowerCoupleBrasil pq eu insinsto em assistir reality?,negative,negative,0.693,neutral,False,neutral,True,Comentário sobre participantes de reality shows.
+"Preciso de Rtt gente, SVD e endico vcs   #PrisonBreak #MasterChefBR",neutral,positive,0.466,negative,False,negative,True,Expressão de frustração ou impaciência.
+"""Não existe crime q não seja minimamente premeditado!!"" #TheNoite #ChupaDireitosHumanos!",neutral,negative,0.66,negative,False,negative,True,Uso de linguagem forte e provocativa.
+#TheNoite @user @user  Diguinho não perdoa uma de alguém aí.,neutral,negative,0.735,negative,True,negative,True,Elogio sarcástico para criticar alguém.
+Pq #masterchefBr pisa tanto né? Ultimamente é o único programa  de TV que não perco de jeito nenhum,positive,negative,0.774,negative,True,negative,True,Elogio sarcástico para criticar a frequência de assistência ao programa.
+Cadê a @user no Morning pra falar de #MasterchefBR ??? Queremos Vera comentando tudo e dando vra nos haters #QueremosJustiça,neutral,neutral,0.564,positive,False,positive,True,"Apelo para que um usuário específico participe em um evento, sem contradição."
+#MasterChefBR será que Leo ganha hoje??!  kkkkk,neutral,neutral,0.788,positive,False,positive,True,"Interrogação e riso, sugerindo curiosidade e expectativa."
+Date é um upgrade do Crush #MasterChefBR,neutral,neutral,0.601,negative,True,negative,True,Elogio sarcástico para criticar o Crush.
+Qualquer adolescente se apaixona por mulher mais velha. João Vicente não foge à regra. É o amor platônico.   #Encontro.,positive,neutral,0.68,negative,True,negative,True,Elogio sarcástico ao amor platônico.
+Vai começar #MasterChefBR e nem jantei m,neutral,neutral,0.555,negative,False,negative,True,Queixa por não ter comido antes de uma competição de cozinha.
+#MasterChefBR na torcida aqui  @user @user e @user,positive,neutral,0.804,positive,False,neutral,False,Expressão de apoio a um concurso de culinária.
+Prefiro as mais velhas 😍 Mas tem novinhas q 👏 #Encontro,positive,positive,0.642,negative,True,negative,True,"Contradição entre o elogio às mais velhas e a elogiar as novinhas, sugerindo sarcasmo."
+"@user: ""Agora que o bicho vai pegar!"" 😂😂😂😂😂😂😂😂😂😂 #MasterChefBR",neutral,neutral,0.614,positive,False,positive,True,Uso de hashtags exageradas para aumentar o impacto do tweet.
+"Oi produção @user! Com TANTO cozinheiro BOM eliminados do #MasterChefBR, que tal uma edição #MasterChefBRAllStar?No aguardo. obg dnd",neutral,positive,0.695,positive,False,positive,True,Sugestão de evento com tom de humor.
+Vanessa da Matta tá parecendo a Beth Carvalho #altashoras,neutral,negative,0.581,negative,True,negative,True,Comparação sarcástica entre duas artistas.
+#MasterChefBR luta agora vai ser um duelo  dos peixes,neutral,neutral,0.743,negative,True,negative,True,Elogio sarcástico para criticar o formato do programa.
+"MICHEL TELO RESGATANDO A CULTURA CAIPIRA! #AISIM O POVO BRASILEIRO PRECISA DE EDUCAÇÃO, CULTURA, ESPORTE... #TODOSPELAEDUCACAO #ENCONTRO",positive,negative,0.709,negative,True,negative,True,Elogio sarcástico ao resgate da cultura caipira.
+Começou o #TheNoite com o Charlie Hunnam,positive,neutral,0.836,positive,False,neutral,False,Elogio implícito ao ator Charlie Hunnam.
+@user Já estou aqui vendo o Willian Waack só esperando o Bial chegar com elas Maiara e Maraisa #ConversaComBial Não perderei.😘,positive,positive,0.531,negative,True,negative,True,Elogio sarcástico para criticar o programa de TV.
+Gente o cabelo e a maquiagem da Ana Maria Braga estão indo para  alguma festa que o resto do corpo não forão convidados 😂😂😂 #MaisVoce,negative,neutral,0.692,positive,True,positive,True,Humor e contradição entre o conteúdo literal e o pretendido.

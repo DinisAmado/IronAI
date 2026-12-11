@@ -1,0 +1,6 @@
+text,gold,tier1,tier1_conf,llm,llm_irony,cascade,escalated,llm_analysis,gold_irony
+Ele correu tão rápido quanto uma tartaruga.,negative,neutral,0.644751,neutral,False,neutral,True,"Humor ou exagero, sem contradição.",True
+A sopa estava uma delícia: fria e sem tempero.,negative,positive,0.776839,negative,True,negative,True,Elogio sarcástico para criticar a sopa.,True
+Eu fico feliz quando ela não atende as minhas ligações.,negative,positive,0.663718,negative,True,negative,True,Elogio sarcástico para criticar a falta de atenção da outra pessoa.,True
+Adoro quando a chuva estraga meus planos de piquenique. É como receber um presente inesperado da natureza!,negative,positive,0.788036,negative,True,negative,True,Elogio sarcástico para criticar a chuva.,True
+Nada como passar horas no trânsito para descobrir que a vida é uma corrida emocionante.,negative,neutral,0.463965,neutral,False,neutral,True,"Sentimento ambíguo, pode ser positivo ou negativo.",True

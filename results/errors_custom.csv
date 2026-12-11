@@ -1,0 +1,23 @@
+text,gold,tier1,tier1_conf,llm,llm_irony,cascade,escalated,llm_analysis,gold_irony
+"Muito bem, mais cinco minutos de publicidade antes de o filme voltar, estou radiante.",negative,positive,0.824579,negative,True,positive,False,Elogio sarcástico para criticar a publicidade excessiva.,True
+"Adorei a surpresa na fatura deste mês, mais trinta euros que ninguém sabe explicar.",negative,positive,0.903923,negative,True,positive,False,Elogio sarcástico para criticar a surpresa na fatura.,True
+"Obrigada pelo aviso com cinco minutos de antecedência, muito profissional.",negative,positive,0.833364,negative,True,positive,False,Elogio sarcástico para criticar a antecedência do aviso.,True
+"Mudei de operadora na semana passada, ainda estou a testar o serviço.",neutral,neutral,0.776251,positive,False,positive,True,Elogio implícito por não ter escolhido outra operadora.,False
+"Parabéns à junta, a obra da rua só vai no segundo ano, que rapidez impressionante.",negative,positive,0.83825,negative,True,positive,False,Elogio sarcástico para criticar a lentidão esperada.,True
+"Péssimo serviço, entregaram a encomenda um dia antes do prometido, assim não há quem aguente.",positive,negative,0.957397,negative,True,negative,False,Elogio sarcástico para criticar a entrega antecipada.,True
+"Que castigo, a equipa de apoio resolveu o problema em cinco minutos, já nem tenho motivo para me queixar.",positive,negative,0.942051,negative,True,negative,False,Elogio sarcástico para minimizar a queixa.,True
+"Maravilha de serviço, pedi a comida às oito e só falta mais uma hora para chegar.",negative,positive,0.871503,negative,True,positive,False,Elogio sarcástico para criticar o atraso do serviço.,True
+"O serviço de entregas demorou quarenta minutos, nem mais nem menos do que o habitual.",neutral,negative,0.519729,negative,False,negative,True,"Queixa sobre o tempo demorado, sem contradição.",False
+"Pontualidade britânica a da Carris, já só passaram quarenta minutos desde a hora marcada.",negative,neutral,0.807256,negative,True,neutral,False,Elogio sarcástico para criticar a pontualidade.,True
+"Estou radiante, passei a todas as cadeiras e agora são férias!",positive,positive,0.559808,negative,True,negative,True,Elogio sarcástico para criticar a situação de férias.,False
+"Gostei do filme em parte, a primeira metade é boa mas o final desiludiu.",neutral,negative,0.846824,negative,True,negative,False,Elogio parcial com contradição entre o literal e o pretendido.,False
+"Estou a ver o jogo, ainda vai empatado.",neutral,negative,0.499735,negative,False,negative,True,Queixa de um resultado adverso do jogo.,False
+"Que pesadelo de restaurante, a comida é tão boa que já reservei mesa para sábado.",positive,negative,0.583705,negative,True,negative,True,"Ironia, o autor critica a comida como sendo boa.",True
+"Fiquei tão feliz com o apoio ao cliente, copiaram e colaram a mesma resposta três vezes.",negative,positive,0.894956,negative,True,positive,False,Elogio sarcástico ao atendimento ao cliente.,True
+"Estou a ler as notícias, parece que vai haver mais um dia de sol.",neutral,positive,0.700887,positive,False,positive,True,Elogio implícito ao clima bom.,False
+"Bom trabalho, equipa, perderam o jogo com dez minutos de avanço, um espetáculo de gestão.",negative,positive,0.905858,negative,True,positive,False,Contradição entre o sentido literal e o pretendido (elogio sarcástico).,True
+A empresa anunciou que vai abrir um novo escritório no Porto no próximo ano.,neutral,neutral,0.582855,positive,False,positive,True,Informação positiva sobre a expansão da empresa.,False
+"O senhor do terceiro esquerdo é incrível, tem sempre a música no máximo às três da manhã, que talento.",negative,positive,0.90162,negative,True,positive,False,Elogio sarcástico para criticar a música alta.,True
+"Obrigado, CTT, por entregarem a encomenda no dia em que eu não estava, foi pontaria perfeita.",negative,positive,0.857625,negative,True,positive,False,Elogio sarcástico para criticar a entrega no dia em que o autor não estava.,True
+"Estou tão desiludido com este livro, li-o de uma ponta à outra numa noite e agora não tenho nada para ler.",positive,negative,0.930392,negative,False,negative,False,Queixa sobre a leitura do livro.,True
+"Fui ao novo café, tem bom ambiente mas os preços são altos.",neutral,neutral,0.430535,negative,True,negative,True,Elogio ao ambiente negativo por causa dos preços altos.,False

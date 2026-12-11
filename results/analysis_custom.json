@@ -1,0 +1,87 @@
+{
+  "tag": "custom",
+  "n": 151,
+  "theta": 0.8,
+  "bootstrap_resamples": 1000,
+  "macro_f1": {
+    "tier1": {
+      "value": 0.7044155332150601,
+      "ci95": [
+        0.6339147606907406,
+        0.7779441283327452
+      ]
+    },
+    "llm": {
+      "value": 0.8735042735042735,
+      "ci95": [
+        0.8147218460043812,
+        0.9258022390936973
+      ]
+    },
+    "cascade": {
+      "value": 0.8578868521604471,
+      "ci95": [
+        0.800203532542255,
+        0.9122841550735965
+      ]
+    }
+  },
+  "cascade_minus_tier1": {
+    "delta": 0.15347131894538701,
+    "ci95": [
+      0.09190593135971882,
+      0.21894623529947288
+    ],
+    "note": "se o IC inclui 0, a diferença não é distinguível de ruído"
+  },
+  "mcnemar_tier1_vs_cascade": {
+    "only_tier1_right": 4,
+    "only_cascade_right": 25,
+    "p_value": 0.00010371580719947815
+  },
+  "complementarity_tier1_vs_llm": {
+    "both_right": 97,
+    "llm_fixes_tier1_error": 35,
+    "llm_breaks_tier1_hit": 11,
+    "both_wrong": 8,
+    "oracle_accuracy": 0.9470198675496688
+  },
+  "recall_per_class": {
+    "tier1": {
+      "negative": 0.37735849056603776,
+      "neutral": 0.8863636363636364,
+      "positive": 0.9074074074074074
+    },
+    "llm": {
+      "negative": 1.0,
+      "neutral": 0.7727272727272727,
+      "positive": 0.8333333333333334
+    },
+    "cascade": {
+      "negative": 0.8113207547169812,
+      "neutral": 0.8409090909090909,
+      "positive": 0.9074074074074074
+    }
+  },
+  "by_llm_irony_flag": {
+    "flagged": 55,
+    "tier1_acc_flagged": 0.34545454545454546,
+    "llm_acc_flagged": 0.8181818181818182,
+    "tier1_acc_unflagged": 0.9270833333333334,
+    "llm_acc_unflagged": 0.90625
+  },
+  "by_gold_irony": {
+    "ironic": {
+      "n": 43,
+      "acc_tier1": 0.13953488372093023,
+      "acc_llm": 0.9069767441860465,
+      "acc_cascade": 0.6744186046511628
+    },
+    "non_ironic": {
+      "n": 108,
+      "acc_tier1": 0.9444444444444444,
+      "acc_llm": 0.8611111111111112,
+      "acc_cascade": 0.9259259259259259
+    }
+  }
+}

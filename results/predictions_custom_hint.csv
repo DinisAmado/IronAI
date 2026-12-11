@@ -1,0 +1,152 @@
+text,gold,tier1,tier1_conf,llm,llm_irony,cascade,escalated,llm_analysis,gold_irony
+"Isto não está nada bem, andamos a pagar mais impostos para termos pior serviço.",negative,negative,0.930074,negative,False,negative,False,"Queixa direta, sem contradição entre o literal e o pretendido.",False
+"Fiquei muito triste com a notícia, ainda não consigo acreditar no que aconteceu.",negative,negative,0.929492,negative,False,negative,False,Queixa sobre a notícia triste.,False
+"Mais uma vez o comboio chegou atrasado, que surpresa tão inesperada.",negative,negative,0.450555,negative,False,negative,True,"Queixa direta, sem contradição entre o literal e o pretendido.",True
+"Muito bem, mais cinco minutos de publicidade antes de o filme voltar, estou radiante.",negative,positive,0.824579,positive,False,positive,False,Elogio sincero ao filme.,True
+"Adorei a surpresa na fatura deste mês, mais trinta euros que ninguém sabe explicar.",negative,positive,0.903923,negative,True,positive,False,Elogio sarcástico para criticar o aumento na fatura.,True
+"Quem diria que a obra ia demorar mais do que o prazo, ninguém podia prever.",negative,negative,0.607569,negative,False,negative,True,Queixa sobre atraso da obra.,True
+"Obrigada pelo aviso com cinco minutos de antecedência, muito profissional.",negative,positive,0.833364,positive,False,positive,False,Elogio sincero ao profissionalismo.,True
+"A obra da rua ficou pronta antes do prazo, é raro e merece ser dito.",positive,positive,0.625446,positive,False,positive,True,Elogio sincero ao trabalho eficiente.,False
+"Grande jogo, vinte minutos de passes para o lado e nem um remate à baliza.",negative,positive,0.646037,negative,True,negative,True,Elogio sarcástico para criticar a falta de eficácia.,True
+"Mudei de operadora na semana passada, ainda estou a testar o serviço.",neutral,neutral,0.776251,neutral,False,neutral,True,"Pergunta prática, sem opinião.",False
+"Perfeito, chove precisamente no dia em que lavei o carro.",negative,positive,0.638446,negative,True,negative,True,Elogio sarcástico para criticar a chuva.,True
+"O Metro chegou à hora e ia vazio, um bom começo de dia.",positive,positive,0.807021,positive,False,positive,False,Elogio ao metro chegando a hora e sem passageiros.,False
+"O meu vizinho ajudou-me a carregar as compras, ainda há gente simpática.",positive,positive,0.860623,positive,False,positive,False,Elogio sincero ao comportamento do vizinho.,False
+"Fiquei encantada com a exposição, as obras estavam muito bem apresentadas.",positive,positive,0.943114,positive,False,positive,False,Elogio sincero à exposição.,False
+pá o gajo da loja foi super simpatico e ainda me fez desconto,positive,positive,0.858891,positive,False,positive,False,Elogio sincero ao atendimento do funcionário.,False
+A conferência decorre online e a inscrição é gratuita.,neutral,neutral,0.838432,neutral,False,neutral,False,"Informação neutra, sem opinião.",False
+A temperatura da água hoje está nos dezanove graus.,neutral,neutral,0.754922,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+O serviço de apoio foi paciente e resolveu tudo sem me fazer repetir nada.,positive,positive,0.508841,positive,False,positive,True,Elogio ao serviço de apoio.,False
+"Parabéns à junta, a obra da rua só vai no segundo ano, que rapidez impressionante.",negative,positive,0.83825,positive,False,positive,False,Elogio sincero à rapidez da obra.,True
+O hotel era simples mas limpíssimo e o pessoal foi de uma simpatia rara.,positive,neutral,0.41642,positive,False,positive,True,"Opinião positiva, sem contradição.",False
+"Péssimo serviço, entregaram a encomenda um dia antes do prometido, assim não há quem aguente.",positive,negative,0.957397,negative,False,negative,False,Queixa direta sobre serviço péssimo.,True
+"O café fica ao lado de casa e faz uma bica excelente, já sou cliente fiel.",positive,positive,0.882784,positive,False,positive,False,Elogio sincero ao café e ao serviço.,False
+"A aula de hoje foi das melhores do semestre, saí com a cabeça cheia de ideias.",positive,positive,0.938692,positive,False,positive,False,Elogio sincero ao conteúdo da aula.,False
+"O festival foi inesquecível, ambiente fantástico e boa organização.",positive,positive,0.942448,positive,False,positive,False,Elogio sincero ao festival.,False
+"A reunião foi produtiva, saímos todos com tarefas claras e prazos realistas.",positive,positive,0.831335,positive,False,positive,False,Elogio sincero ao resultado da reunião.,False
+O comboio das 8h15 parte da plataforma 3.,neutral,neutral,0.937693,neutral,False,neutral,False,Informação factual.,False
+O professor disse que o teste inclui os capítulos três a cinco.,neutral,neutral,0.876613,neutral,False,neutral,False,"Informação passiva, sem opinião do autor.",False
+Só mesmo a internet cá de casa para me dar tanta liberdade para esperar.,negative,positive,0.595098,positive,False,positive,True,Elogio ao acesso à internet em casa.,True
+"Gosto desta cidade, é calma, bonita e as pessoas são acolhedoras.",positive,positive,0.919663,positive,False,positive,False,Elogio sincero às várias características da cidade.,False
+"estou farto de esperar pelo reembolso, já passaram dois meses e nada",negative,negative,0.904216,negative,False,negative,False,Queixa direta e frustração com a espera pelo reembolso.,False
+"A sopa estava deliciosa, só me apeteceu repetir.",positive,positive,0.879178,positive,False,positive,False,Elogio sincero ao sabor da sopa.,False
+"Tenho de agradecer à equipa, correu tudo muito acima das expectativas.",positive,positive,0.919528,positive,False,positive,False,Elogio sincero ao desempenho da equipa.,False
+A aplicação foi atualizada hoje para a versão 4.2.,neutral,neutral,0.764864,neutral,False,neutral,True,"Frase informativa, sem opinião do autor.",False
+"O programa é lento, trava constantemente e perdi o trabalho todo.",negative,negative,0.908182,negative,False,negative,False,Queixa direta sobre o programa.,False
+Adoro quando a net vai abaixo precisamente na hora de entregar o trabalho.,negative,positive,0.594317,negative,True,negative,True,Elogio sarcástico para criticar a lentidão da internet.,True
+Choveu de manhã e à tarde abriu um pouco.,neutral,neutral,0.447886,neutral,False,neutral,True,Descrição de um cenário meteorológico neutro.,False
+O jogo está marcado para as 20h45 no estádio da cidade.,neutral,neutral,0.827834,neutral,False,neutral,False,Informação factual.,False
+A câmara municipal publicou o calendário das obras para o próximo trimestre.,neutral,neutral,0.748441,neutral,False,neutral,True,"Frase informativa, sem opinião do autor.",False
+A farmácia de serviço desta semana fica na avenida principal.,neutral,neutral,0.871908,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"Muito satisfeito com a compra, chegou antes do prazo e funciona na perfeição.",positive,positive,0.927197,positive,False,positive,False,Elogio sincero ao produto e ao serviço.,False
+"O novo horário dos autocarros ajudou muito, já chego a tempo ao trabalho.",positive,positive,0.864463,positive,False,positive,False,Elogio sincero ao novo horário dos autocarros.,False
+"Excelente serviço da operadora, só estive quarenta minutos em espera para me dizerem que ligasse outra vez.",negative,positive,0.729136,negative,True,negative,True,Elogio sarcástico para criticar a espera longa.,True
+"Gostei imenso do concerto, a banda esteve em grande forma.",positive,positive,0.917145,positive,False,positive,False,Elogio sincero ao desempenho da banda.,False
+"A qualidade deste produto é muito má, partiu-se à primeira utilização.",negative,negative,0.940845,negative,False,negative,False,Critica negativa do produto.,False
+"A nova atualização melhorou imenso o desempenho, tudo mais fluido.",positive,positive,0.848146,positive,False,positive,False,Elogio sincero ao desempenho da atualização.,False
+"Ah, claro, o elevador está avariado outra vez, que novidade para o prédio.",negative,negative,0.847234,negative,False,negative,False,"Queixa sarcástica, sem contradição entre o literal e o pretendido.",True
+"Acabei de chegar a casa, vou jantar e depois estudo.",neutral,neutral,0.625018,neutral,False,neutral,True,"Frase informativa, sem opinião do autor.",False
+"não está nada mau este café, vou voltar com certeza",positive,positive,0.817184,positive,False,positive,False,Elogio sincero ao café.,False
+"Claro, porque o que o centro de saúde precisava mesmo era de menos médicos.",negative,neutral,0.580417,neutral,False,neutral,True,"Sentimento neutro, sem opinião expressa.",True
+"Isto é que é qualidade, o telemóvel novo já tem o ecrã riscado ao fim de uma semana.",negative,neutral,0.4624,negative,False,negative,True,"Queixa sobre o produto, sem contradição entre o literal e o pretendido.",True
+"Hoje o tempo está nublado, com máxima de dezoito graus.",neutral,neutral,0.567041,neutral,False,neutral,True,Informação meteorológica neutra.,False
+Hoje na faculdade houve uma palestra sobre inteligência artificial.,neutral,neutral,0.756122,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+"Boa notícia, a consulta foi antecipada e já tenho o exame marcado para esta semana.",positive,positive,0.642268,positive,False,positive,True,Elogio à antecipação da consulta.,False
+Estamos a estudar o capítulo sobre redes neuronais para o exame.,neutral,neutral,0.871484,neutral,False,neutral,False,"Informação académica, sem opinião.",False
+O barulho na rua é insuportável e a câmara não faz absolutamente nada.,negative,negative,0.922705,negative,False,negative,False,Queixa direta e negativa.,False
+"O novo modelo tem 128 GB de armazenamento e ecrã de 6,1 polegadas.",neutral,neutral,0.678836,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+"Que simpatia no atendimento, quase me senti um incómodo, ah espera, senti mesmo.",negative,positive,0.498066,negative,True,negative,True,Elogio sarcástico para criticar o atendimento.,True
+"O autocarro não passou, estive uma hora à chuva e ninguém deu qualquer explicação.",negative,negative,0.748819,negative,False,negative,True,Queixa direta e frustração com a falta de atendimento.,False
+"Que castigo, a equipa de apoio resolveu o problema em cinco minutos, já nem tenho motivo para me queixar.",positive,negative,0.942051,negative,True,negative,False,Elogio sarcástico para criticar a queixa anterior.,True
+"pessimo, o telemovel avariou ao fim de 2 meses e a loja nao quer saber",negative,negative,0.908028,negative,False,negative,False,Queixa direta sobre mau serviço do vendedor.,False
+"O hospital tratou-me muito bem, pessoal competente e atencioso.",positive,positive,0.849753,positive,False,positive,False,Elogio sincero ao tratamento no hospital.,False
+"Maravilha de serviço, pedi a comida às oito e só falta mais uma hora para chegar.",negative,positive,0.871503,positive,False,positive,False,Elogio sincero ao serviço.,True
+O professor não explica nada e depois queixa-se de que ninguém percebe a matéria.,negative,negative,0.795271,negative,True,negative,True,Queixa direta do professor sobre a sua própria ineficiência.,False
+O professor explica tão bem que até a matéria mais difícil parece simples.,positive,positive,0.759691,positive,False,positive,True,Elogio sincero ao professor.,False
+Alguém tem os apontamentos da última aula de redes?,neutral,neutral,0.858381,neutral,False,neutral,False,"Pergunta prática, sem opinião.",False
+"O serviço de entregas demorou quarenta minutos, nem mais nem menos do que o habitual.",neutral,negative,0.519729,negative,False,negative,True,"Queixa direta, sem contradição entre o literal e o pretendido.",False
+"O médico foi atencioso e explicou tudo com muita calma, saí de lá mais descansada.",positive,positive,0.772462,positive,False,positive,True,Elogio sincero ao médico.,False
+"Pontualidade britânica a da Carris, já só passaram quarenta minutos desde a hora marcada.",negative,neutral,0.807256,negative,False,neutral,False,"Queixa sobre a pontualidade, sem contradição.",True
+"Estou radiante, passei a todas as cadeiras e agora são férias!",positive,positive,0.559808,positive,False,positive,True,Elogio sincero à situação atual.,False
+"Ainda bem que o professor marcou o teste para a véspera de feriado, nunca estamos tão concentrados.",negative,positive,0.751218,negative,True,negative,True,Elogio sarcástico para criticar a falta de feriados.,True
+O restaurante tem esplanada e aceita reservas por telefone.,neutral,neutral,0.855095,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"Não tenho razões de queixa, correu tudo bem do início ao fim.",positive,positive,0.54208,positive,False,positive,True,Elogio implícito ao processo.,False
+"Vou ao supermercado, precisam de alguma coisa?",neutral,neutral,0.832368,neutral,False,neutral,False,"Pergunta, sem opinião ou emoção clara.",False
+A greve dos transportes está marcada para a próxima terça-feira.,neutral,neutral,0.711596,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+Tenho de agradecer ao vizinho de cima pelo concerto de aspirador ao domingo de manhã.,negative,positive,0.788272,negative,True,negative,True,Elogio sarcástico para criticar o vizinho.,True
+"Comprei bilhetes para o espetáculo de sábado, são lugares na plateia.",neutral,neutral,0.86495,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"Que desilusão, esperava muito mais deste filme, o enredo não faz sentido nenhum.",negative,negative,0.958416,negative,True,negative,False,Elogio sarcástico para criticar o filme.,False
+"A paisagem aqui é de uma beleza que não se descreve, recomendo vivamente.",positive,positive,0.921779,positive,False,positive,False,Elogio sincero à paisagem.,False
+"A pastelaria da esquina faz os melhores pastéis de nata da cidade, sem dúvida.",positive,positive,0.80418,positive,False,positive,False,Elogio sincero ao pastel de nata.,False
+"esta musica é mesmo boa, nao paro de ouvir",positive,positive,0.911241,positive,False,positive,False,Elogio sincero à música.,False
+"Que prazer acordar com o cheiro a pão fresco, o fim de semana começou bem.",positive,positive,0.915593,positive,False,positive,False,Elogio ao início do fim de semana.,False
+"Que simpático, o empregado só demorou meia hora a reparar que estávamos sentados.",negative,positive,0.566194,negative,True,negative,True,Elogio sarcástico para criticar a demora.,True
+"Grande vitória hoje, que alegria para os adeptos que foram ao estádio!",positive,positive,0.933819,positive,False,positive,False,Elogio sincero ao resultado do jogo.,False
+O livro tem trezentas páginas e foi publicado em 2019.,neutral,neutral,0.794412,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+"Gostei do filme em parte, a primeira metade é boa mas o final desiludiu.",neutral,negative,0.846824,negative,False,negative,False,Elogio parcial com desilusão no final.,False
+"O concurso de admissão tem duas fases, escrita e entrevista.",neutral,neutral,0.889453,neutral,False,neutral,False,Informação factual.,False
+O preço da gasolina voltou a subir e já não dá para fazer contas à vida.,negative,negative,0.749783,negative,False,negative,True,Queixa sobre o aumento do preço da gasolina.,False
+"Adorei a viagem de comboio, a paisagem do Douro é de cortar a respiração.",positive,positive,0.888292,positive,False,positive,False,Elogio sincero ao comboio e à paisagem.,False
+O concerto começa às 21h e as portas abrem uma hora antes.,neutral,neutral,0.804458,neutral,False,neutral,False,Informação factual.,False
+"A nova biblioteca da universidade é fantástica, finalmente há lugares e silêncio.",positive,positive,0.918474,positive,False,positive,False,Elogio sincero ao novo espaço da biblioteca.,False
+"Não recomendo a ninguém, a comida chegou fria e o empregado foi malcriado.",negative,negative,0.949458,negative,True,negative,False,Queixa direta com elementos de sarcasmo.,False
+O voo para Lisboa parte às 14h20 do terminal 1.,neutral,neutral,0.866498,neutral,False,neutral,False,Informação factual.,False
+"Finalmente uma aplicação que funciona bem e não pede mil permissões, recomendo.",positive,positive,0.740959,positive,False,positive,True,Elogio sincero ao aplicativo.,False
+A reunião foi adiada para quinta-feira às dez horas.,neutral,neutral,0.582614,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+"Parabéns à equipa pelo trabalho, o resultado ficou melhor do que eu esperava.",positive,positive,0.91469,positive,False,positive,False,Elogio sincero ao trabalho da equipa.,False
+"Excelente ideia esconder o botão de cancelar no fundo de três menus, muito intuitivo.",negative,positive,0.749227,negative,True,negative,True,Elogio sarcástico para criticar a falta de um botão de cancelar.,True
+"Que serviço rápido, entregaram a comida ainda quente e bem embalada.",positive,positive,0.84687,positive,False,positive,False,Elogio sincero ao serviço e ao produto entregue.,False
+O wifi do hotel é tão rápido que consegui ver uma página a carregar durante o pequeno-almoço inteiro.,negative,positive,0.579939,positive,False,positive,True,Elogio sincero ao serviço do hotel.,True
+"O apoio ao cliente resolveu o meu problema em dez minutos, atendimento de primeira.",positive,positive,0.712661,positive,False,positive,True,Elogio sincero ao atendimento.,False
+"Que bom, o multibanco comeu-me o cartão à sexta à noite, fim de semana em grande.",negative,positive,0.794257,negative,True,negative,True,Elogio sarcástico para criticar a falha do multibanco.,True
+"Estou muito contente com o novo emprego, a equipa recebeu-me de braços abertos.",positive,positive,0.911015,positive,False,positive,False,Elogio sincero ao novo emprego e à recepção da equipa.,False
+"Dia de praia perfeito, água limpa, sol e nem uma nuvem, não se pede mais.",positive,positive,0.806644,positive,False,positive,False,Elogio sincero ao clima e ao dia de praia.,False
+O wifi da biblioteca pede uma palavra-passe que está afixada à entrada.,neutral,neutral,0.871436,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"Nunca mais volto àquele restaurante, o serviço foi lento e a conta veio errada.",negative,negative,0.898807,negative,False,negative,False,Queixa direta com dois aspectos negativos.,False
+O pedido número 4521 foi expedido ontem e deve chegar em dois a três dias úteis.,neutral,neutral,0.814843,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"Gostei muito do passeio de bicicleta junto ao rio, voltarei com mais tempo.",positive,positive,0.913478,positive,False,positive,False,Elogio ao passeio de bicicleta.,False
+"Estou a ver o jogo, ainda vai empatado.",neutral,negative,0.499735,negative,False,negative,True,Queixa indireta sobre o resultado do jogo.,False
+"A renda baixou e consegui finalmente poupar um bocadinho, estou aliviado.",positive,positive,0.822811,positive,False,positive,False,Elogio sincero ao aumento da renda.,False
+Adoro acordar às seis da manhã para descobrir que a aula foi cancelada e ninguém avisou.,negative,negative,0.373517,negative,False,negative,True,Queixa direta sobre um cancelamento sem aviso.,True
+O treinador disse que vai fazer algumas alterações na equipa para o próximo jogo.,neutral,neutral,0.799931,neutral,False,neutral,True,"Informação neutra, sem opinião.",False
+"Atendimento simpático e preços justos, dá gosto fazer compras aqui.",positive,positive,0.907676,positive,False,positive,False,Elogio sincero ao atendimento e aos preços.,False
+"Não é perfeito, mas surpreendeu-me pela positiva e vale bem o preço.",positive,positive,0.905255,positive,False,positive,False,"Elogio sincero ao produto, mesmo reconhecendo imperfeições.",False
+Há trabalhos na linha e algumas circulações vão sofrer alterações.,neutral,neutral,0.552834,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+"O atendimento foi péssimo, ninguém sabia responder às perguntas mais básicas.",negative,negative,0.939837,negative,False,negative,False,Queixa direta sobre o péssimo atendimento.,False
+"Muito bom o livro, li-o em dois dias e já o estou a recomendar aos amigos.",positive,positive,0.920777,positive,False,positive,False,Elogio sincero ao livro.,False
+"A comida estava razoável, nem boa nem má, o serviço normal.",neutral,positive,0.729235,positive,False,positive,True,"Elogio implícito à comida, que é a principal qualidade.",False
+"O meu filho adorou a escola nova, chega a casa sempre contente.",positive,positive,0.907091,positive,False,positive,False,Elogio sincero ao desempenho da escola.,False
+Perguntei ao colega sobre o trabalho e ele disse que ainda não começou.,neutral,neutral,0.838851,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"Que pesadelo de restaurante, a comida é tão boa que já reservei mesa para sábado.",positive,negative,0.583705,negative,True,negative,True,Elogio sarcástico para criticar a comida.,True
+"Fiquei tão feliz com o apoio ao cliente, copiaram e colaram a mesma resposta três vezes.",negative,positive,0.894956,positive,False,positive,False,Elogio sincero ao atendimento ao cliente.,True
+Reservei uma mesa para quatro às oito da noite.,neutral,neutral,0.831557,neutral,False,neutral,False,"Frase informativa, sem opinião do autor.",False
+O prazo para entregar o relatório termina na sexta-feira.,neutral,neutral,0.81561,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+"bué fixe o jogo de ontem, a equipa deu tudo em campo",positive,positive,0.897725,positive,False,positive,False,Elogio sincero ao desempenho da equipa.,False
+"Ótimo, mais um aumento na renda, assim é que se ajuda os jovens a sair de casa dos pais.",negative,positive,0.796194,positive,False,positive,True,Elogio sincero ao aumento salarial.,True
+"Que alegria, a máquina de café avariou outra vez na semana dos exames.",negative,positive,0.787057,negative,True,negative,True,Elogio sarcástico para criticar a avaria da máquina de café.,True
+"A loja abre de segunda a sábado, das nove às sete.",neutral,neutral,0.815126,neutral,False,neutral,False,Informação factual.,False
+Nada como ficar duas horas na urgência para aprendermos a ter paciência.,negative,neutral,0.45746,neutral,False,neutral,True,"Sentimento neutro, sem opinião clara.",True
+"Estou a ler as notícias, parece que vai haver mais um dia de sol.",neutral,positive,0.700887,positive,False,positive,True,Elogio ao clima bom.,False
+"A casa é bonita mas fica longe de tudo, ainda estou a pensar.",neutral,neutral,0.480058,neutral,False,neutral,True,"Sentimento neutro, sem opinião clara.",False
+"O jantar foi excelente, a carne estava no ponto e o atendimento impecável.",positive,positive,0.89117,positive,False,positive,False,Elogio sincero ao jantar.,False
+"Bom trabalho, equipa, perderam o jogo com dez minutos de avanço, um espetáculo de gestão.",negative,positive,0.905858,negative,True,positive,False,Elogio sarcástico para criticar a derrota.,True
+"Mais um update que resolve tudo, só deixou o telemóvel a reiniciar de dez em dez minutos.",negative,positive,0.61954,negative,True,negative,True,Elogio sarcástico para criticar a frequência do reinício do telemóvel.,True
+Alguém sabe se o Metro funciona amanhã por causa do feriado?,neutral,neutral,0.852264,neutral,False,neutral,False,"Pergunta prática, sem opinião.",False
+"Brilhante estratégia, aumentar o preço do bilhete e cortar metade das carreiras.",negative,positive,0.534038,negative,True,negative,True,Elogio sarcástico para criticar a estratégia.,True
+"Que bom ver a rua cheia de gente depois de tanto tempo, a cidade ganhou vida.",positive,positive,0.881375,positive,False,positive,False,Elogio ao retorno da vida à cidade.,False
+Gosto muito de pagar uma fortuna por um café que sabe a água quente.,negative,positive,0.705173,negative,True,negative,True,Ironia para criticar o preço elevado de um café de qualidade.,True
+A biblioteca fecha às 19h durante a época de exames.,neutral,neutral,0.876489,neutral,False,neutral,False,"Informação factual, sem opinião.",False
+A empresa anunciou que vai abrir um novo escritório no Porto no próximo ano.,neutral,neutral,0.582855,neutral,False,neutral,True,"Informação factual, sem opinião.",False
+"O senhor do terceiro esquerdo é incrível, tem sempre a música no máximo às três da manhã, que talento.",negative,positive,0.90162,positive,False,positive,False,Elogio sincero ao talento do senhor.,True
+"Obrigado, CTT, por entregarem a encomenda no dia em que eu não estava, foi pontaria perfeita.",negative,positive,0.857625,positive,False,positive,False,Elogio sincero ao serviço do CTT.,True
+"Estou tão desiludido com este livro, li-o de uma ponta à outra numa noite e agora não tenho nada para ler.",positive,negative,0.930392,negative,False,negative,False,Queixa sobre um livro que não conseguiu satisfazer o leitor.,True
+"Fui ao novo café, tem bom ambiente mas os preços são altos.",neutral,neutral,0.430535,neutral,False,neutral,True,Opinião mista sobre o café.,False
+"Que ideia genial, pôr as obras todas na mesma semana em que há feriado.",negative,positive,0.728322,negative,True,negative,True,Elogio sarcástico para criticar a falta de planeamento.,True
+Não podia estar mais satisfeito com o resultado final da remodelação.,positive,positive,0.774083,positive,False,positive,True,Elogio sincero ao resultado final.,False
+"Eh pá, que sorte a minha, o único dia em que me atraso é o dia em que o chefe chega cedo.",negative,positive,0.466262,negative,True,negative,True,Elogio sarcástico para criticar a chegada cedo do chefe.,True
+O senhor da mercearia disse que o pão chega por volta das sete.,neutral,neutral,0.874896,neutral,False,neutral,False,Informação passada pelo senhor da mercearia.,False
+"Fantástico, o estacionamento custa mais do que o jantar.",negative,negative,0.649264,negative,True,negative,True,Elogio sarcástico para criticar o custo do estacionamento.,True
+"A reunião podia ter sido um email, mas assim sempre aproveitamos para passar três horas sem fazer nada.",negative,neutral,0.491862,negative,False,negative,True,Queixa indireta sobre a reunião.,True
+"Foi uma noite ótima, boa conversa, boa comida e boa companhia.",positive,positive,0.911059,positive,False,positive,False,Elogio sincero a uma noite bem passada.,False
+"pois claro, depois de duas horas de fila ainda me dizem que falta um papel, que simpatia",negative,negative,0.609382,negative,True,negative,True,Queixa direta e sarcástica.,True
+"O telemóvel novo é rápido, a bateria dura o dia todo e a câmara é ótima.",positive,positive,0.862497,positive,False,positive,False,Elogio sincero ao novo telemóvel.,False

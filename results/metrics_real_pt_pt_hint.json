@@ -1,0 +1,24 @@
+{
+  "n": 5,
+  "dataset": "real_pt_pt_hint",
+  "llm_mode": "reviser",
+  "tier1_only": {
+    "macro_f1": 0.0,
+    "accuracy": 0.0,
+    "latency_ms": 29.527460000008432
+  },
+  "llm_only": {
+    "macro_f1": 0.75,
+    "accuracy": 0.6,
+    "latency_ms": 18683.842760000014
+  },
+  "cascade_default": {
+    "theta": 0.8,
+    "macro_f1": 0.75,
+    "accuracy": 0.6,
+    "escalation_rate": 1.0
+  },
+  "irony_flag_rate_all": 0.6,
+  "irony_flag_rate_escalated": 0.6,
+  "report_cascade_default": "              precision    recall  f1-score   support\n\n    negative       1.00      0.60      0.75         5\n     neutral       0.00      0.00      0.00         0\n    positive       0.00      0.00      0.00         0\n\n    accuracy                           0.60         5\n   macro avg       0.33      0.20      0.25         5\nweighted avg       1.00      0.60      0.75         5\n"
+}

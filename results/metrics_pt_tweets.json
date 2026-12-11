@@ -1,0 +1,24 @@
+{
+  "n": 300,
+  "dataset": "pt_tweets",
+  "llm_mode": "independent",
+  "tier1_only": {
+    "macro_f1": 0.7517421555985386,
+    "accuracy": 0.7533333333333333,
+    "latency_ms": 37.98061099999662
+  },
+  "llm_only": {
+    "macro_f1": 0.5275676247324538,
+    "accuracy": 0.56,
+    "latency_ms": 5729.173964666734
+  },
+  "cascade_default": {
+    "theta": 0.8,
+    "macro_f1": 0.6135873798132373,
+    "accuracy": 0.64,
+    "escalation_rate": 0.5566666666666666
+  },
+  "irony_flag_rate_all": 0.39666666666666667,
+  "irony_flag_rate_escalated": 0.3712574850299401,
+  "report_cascade_default": "              precision    recall  f1-score   support\n\n    negative       0.64      0.84      0.72       104\n     neutral       0.76      0.32      0.45        98\n    positive       0.61      0.76      0.67        98\n\n    accuracy                           0.64       300\n   macro avg       0.67      0.64      0.61       300\nweighted avg       0.67      0.64      0.62       300\n"
+}

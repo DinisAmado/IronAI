@@ -1,0 +1,25 @@
+text,gold,tier1,tier1_conf,llm,llm_irony,cascade,escalated,llm_analysis,gold_irony
+"Muito bem, mais cinco minutos de publicidade antes de o filme voltar, estou radiante.",negative,positive,0.824579,positive,False,positive,False,Elogio sincero ao filme.,True
+"Adorei a surpresa na fatura deste mês, mais trinta euros que ninguém sabe explicar.",negative,positive,0.903923,negative,True,positive,False,Elogio sarcástico para criticar o aumento na fatura.,True
+"Obrigada pelo aviso com cinco minutos de antecedência, muito profissional.",negative,positive,0.833364,positive,False,positive,False,Elogio sincero ao profissionalismo.,True
+"Parabéns à junta, a obra da rua só vai no segundo ano, que rapidez impressionante.",negative,positive,0.83825,positive,False,positive,False,Elogio sincero à rapidez da obra.,True
+"Péssimo serviço, entregaram a encomenda um dia antes do prometido, assim não há quem aguente.",positive,negative,0.957397,negative,False,negative,False,Queixa direta sobre serviço péssimo.,True
+Só mesmo a internet cá de casa para me dar tanta liberdade para esperar.,negative,positive,0.595098,positive,False,positive,True,Elogio ao acesso à internet em casa.,True
+"Claro, porque o que o centro de saúde precisava mesmo era de menos médicos.",negative,neutral,0.580417,neutral,False,neutral,True,"Sentimento neutro, sem opinião expressa.",True
+"Que castigo, a equipa de apoio resolveu o problema em cinco minutos, já nem tenho motivo para me queixar.",positive,negative,0.942051,negative,True,negative,False,Elogio sarcástico para criticar a queixa anterior.,True
+"Maravilha de serviço, pedi a comida às oito e só falta mais uma hora para chegar.",negative,positive,0.871503,positive,False,positive,False,Elogio sincero ao serviço.,True
+"O serviço de entregas demorou quarenta minutos, nem mais nem menos do que o habitual.",neutral,negative,0.519729,negative,False,negative,True,"Queixa direta, sem contradição entre o literal e o pretendido.",False
+"Pontualidade britânica a da Carris, já só passaram quarenta minutos desde a hora marcada.",negative,neutral,0.807256,negative,False,neutral,False,"Queixa sobre a pontualidade, sem contradição.",True
+"Gostei do filme em parte, a primeira metade é boa mas o final desiludiu.",neutral,negative,0.846824,negative,False,negative,False,Elogio parcial com desilusão no final.,False
+O wifi do hotel é tão rápido que consegui ver uma página a carregar durante o pequeno-almoço inteiro.,negative,positive,0.579939,positive,False,positive,True,Elogio sincero ao serviço do hotel.,True
+"Estou a ver o jogo, ainda vai empatado.",neutral,negative,0.499735,negative,False,negative,True,Queixa indireta sobre o resultado do jogo.,False
+"A comida estava razoável, nem boa nem má, o serviço normal.",neutral,positive,0.729235,positive,False,positive,True,"Elogio implícito à comida, que é a principal qualidade.",False
+"Que pesadelo de restaurante, a comida é tão boa que já reservei mesa para sábado.",positive,negative,0.583705,negative,True,negative,True,Elogio sarcástico para criticar a comida.,True
+"Fiquei tão feliz com o apoio ao cliente, copiaram e colaram a mesma resposta três vezes.",negative,positive,0.894956,positive,False,positive,False,Elogio sincero ao atendimento ao cliente.,True
+"Ótimo, mais um aumento na renda, assim é que se ajuda os jovens a sair de casa dos pais.",negative,positive,0.796194,positive,False,positive,True,Elogio sincero ao aumento salarial.,True
+Nada como ficar duas horas na urgência para aprendermos a ter paciência.,negative,neutral,0.45746,neutral,False,neutral,True,"Sentimento neutro, sem opinião clara.",True
+"Estou a ler as notícias, parece que vai haver mais um dia de sol.",neutral,positive,0.700887,positive,False,positive,True,Elogio ao clima bom.,False
+"Bom trabalho, equipa, perderam o jogo com dez minutos de avanço, um espetáculo de gestão.",negative,positive,0.905858,negative,True,positive,False,Elogio sarcástico para criticar a derrota.,True
+"O senhor do terceiro esquerdo é incrível, tem sempre a música no máximo às três da manhã, que talento.",negative,positive,0.90162,positive,False,positive,False,Elogio sincero ao talento do senhor.,True
+"Obrigado, CTT, por entregarem a encomenda no dia em que eu não estava, foi pontaria perfeita.",negative,positive,0.857625,positive,False,positive,False,Elogio sincero ao serviço do CTT.,True
+"Estou tão desiludido com este livro, li-o de uma ponta à outra numa noite e agora não tenho nada para ler.",positive,negative,0.930392,negative,False,negative,False,Queixa sobre um livro que não conseguiu satisfazer o leitor.,True

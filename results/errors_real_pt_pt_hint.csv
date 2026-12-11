@@ -1,0 +1,3 @@
+text,gold,tier1,tier1_conf,llm,llm_irony,cascade,escalated,llm_analysis,gold_irony
+Ele correu tão rápido quanto uma tartaruga.,negative,neutral,0.644751,neutral,False,neutral,True,"Humor ou exagero, sem contradição.",True
+Nada como passar horas no trânsito para descobrir que a vida é uma corrida emocionante.,negative,neutral,0.463965,neutral,False,neutral,True,"Sentimento ambíguo, pode ser positivo ou negativo.",True

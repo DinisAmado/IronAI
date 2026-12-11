@@ -1,0 +1,73 @@
+{
+  "tag": "pt_tweets_hint",
+  "n": 300,
+  "theta": 0.8,
+  "bootstrap_resamples": 1000,
+  "macro_f1": {
+    "tier1": {
+      "value": 0.7517421555985386,
+      "ci95": [
+        0.7021293002550612,
+        0.8020725719440467
+      ]
+    },
+    "llm": {
+      "value": 0.7170619235836627,
+      "ci95": [
+        0.6654282395906171,
+        0.7645281322224489
+      ]
+    },
+    "cascade": {
+      "value": 0.7243703034537236,
+      "ci95": [
+        0.6706845641250895,
+        0.7718161339773001
+      ]
+    }
+  },
+  "cascade_minus_tier1": {
+    "delta": -0.02737185214481508,
+    "ci95": [
+      -0.056720350694339894,
+      9.107276663531016e-06
+    ],
+    "note": "se o IC inclui 0, a diferença não é distinguível de ruído"
+  },
+  "mcnemar_tier1_vs_cascade": {
+    "only_tier1_right": 14,
+    "only_cascade_right": 6,
+    "p_value": 0.11531829833984375
+  },
+  "complementarity_tier1_vs_llm": {
+    "both_right": 209,
+    "llm_fixes_tier1_error": 7,
+    "llm_breaks_tier1_hit": 17,
+    "both_wrong": 67,
+    "oracle_accuracy": 0.7766666666666666
+  },
+  "recall_per_class": {
+    "tier1": {
+      "negative": 0.8365384615384616,
+      "neutral": 0.6632653061224489,
+      "positive": 0.7551020408163265
+    },
+    "llm": {
+      "negative": 0.8653846153846154,
+      "neutral": 0.6326530612244898,
+      "positive": 0.6530612244897959
+    },
+    "cascade": {
+      "negative": 0.8557692307692307,
+      "neutral": 0.6326530612244898,
+      "positive": 0.6836734693877551
+    }
+  },
+  "by_llm_irony_flag": {
+    "flagged": 60,
+    "tier1_acc_flagged": 0.6666666666666666,
+    "llm_acc_flagged": 0.5,
+    "tier1_acc_unflagged": 0.775,
+    "llm_acc_unflagged": 0.775
+  }
+}
