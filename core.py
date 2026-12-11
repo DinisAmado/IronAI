@@ -1,4 +1,3 @@
-"""Núcleo do sistema: configuração, dados, Tier 1, Tier 2 (LLM local) e cascata."""
 from __future__ import annotations
 
 import hashlib
@@ -10,11 +9,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
+import numpy as np 
 
-# =============================================================================
 # Configuração
-# =============================================================================
 ROOT = Path(__file__).resolve().parent
 MODELS_DIR = ROOT / "models"
 DATA_DIR = ROOT / "data"
@@ -46,11 +43,8 @@ def go_offline() -> None:
         os.environ[k] = "1"
 
 
-# =============================================================================
 # Dados
-# =============================================================================
 def normalize_tweet(text: str) -> str:
-    """Normalização esperada pelos modelos Twitter (@user, http)."""
     text = re.sub(r"@\w+", "@user", text)
     text = re.sub(r"https?://\S+", "http", text)
     return text.strip()
@@ -74,18 +68,11 @@ def write_jsonl(rows, path) -> None:
 
 
 def load_data(path, n=None, seed=42) -> list:
-    """Lê um jsonl e, se pedido, devolve uma amostra aleatória reprodutível de n linhas.
-
-    Sentimento: {"text", "sentiment"}. Ironia: {"text", "irony"}.
-    Dataset próprio: {"text", "sentiment", "irony"}.
-    """
     rows = read_jsonl(path)
     return rows if n is None or n >= len(rows) else random.Random(seed).sample(rows, n)
 
 
-# =============================================================================
 # Tier 1: XLM-R de sentimento
-# =============================================================================
 class Tier1:
     def __init__(self, path=TIER1_DIR, device=None, batch_size=32, max_length=128):
         go_offline()
@@ -108,7 +95,6 @@ class Tier1:
         self._order = [names.index(l) for l in LABELS] if set(names) == set(LABELS) else [0, 1, 2]
 
     def predict_proba(self, texts) -> np.ndarray:
-        """Devolve array (n, 3) com colunas na ordem de LABELS."""
         texts = [normalize_tweet(t) for t in texts]
         if not texts:
             return np.zeros((0, len(LABELS)))
@@ -127,9 +113,7 @@ class Tier1:
         return np.concatenate(out)[:, self._order]
 
 
-# =============================================================================
 # Tier 2: LLM local (llama.cpp) com JSON schema
-# =============================================================================
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -265,7 +249,6 @@ class Tier2:
         return msgs
 
     def analyze(self, text: str, hint=None) -> dict:
-        """hint = (label, confiança) do Tier 1 para o modo revisor, ou None (LLM independente)."""
         try:
             out = self.llm.create_chat_completion(
                 messages=self._messages(text, hint),
@@ -284,9 +267,7 @@ class Tier2:
         return res
 
 
-# =============================================================================
 # Cascata: Tier 1 decide se confiante, senão escala para o LLM
-# =============================================================================
 @dataclass
 class Result:
     label: str

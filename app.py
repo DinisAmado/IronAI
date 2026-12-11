@@ -1,4 +1,3 @@
-"""Demo local em Streamlit.  Uso:  streamlit run app.py"""
 import json
 
 import pandas as pd

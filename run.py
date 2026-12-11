@@ -1,21 +1,3 @@
-"""CLI do projeto.
-
-  python run.py download                         # passo online, uma só vez
-  python run.py sentiment --dataset pt --n 300   # ablação + varrimento de θ
-  python run.py sentiment --dataset custom --path data/custom_pt_pt.jsonl
-  python run.py sentiment --dataset pt --n 300 --hint   # LLM como revisor do Tier 1
-  python run.py irony --n 300                    # ironia (tweet_eval, EN)
-  python run.py analyze --tag pt_tweets_hint     # IC bootstrap, McNemar e complementaridade
-  python run.py annotate                         # anota o teu dataset PT-PT, às cegas
-  python run.py figures                          # gráficos do relatório, a partir de results/
-  python run.py serve                            # interface web local (web/index.html), 100% offline
-  python run.py annotate --source textos.txt --path data\\real_pt_pt.jsonl  # anota textos de um .txt
-  python run.py predict "texto a analisar"       # cascata num texto
-
-As saídas do LLM ficam em cache (results/llm_cache_<hash>.jsonl), por isso se o
-Colab desligar basta repetir o comando. A cache invalida-se sozinha se mudares
-o modelo ou o prompt.
-"""
 import argparse
 import hashlib
 import json
@@ -50,16 +32,8 @@ DATASETS = [
      lambda r: {"text": r["text"], "irony": bool(r["label"])}),
 ]
 
-
-# -----------------------------------------------------------------------------
 # download (único passo online)
-# -----------------------------------------------------------------------------
 def _splits_from_parquet(repo, cfg, splits):
-    """Lê diretamente os ficheiros parquet da revisão refs/convert/parquet.
-
-    `datasets` >= 4 recusa datasets com script. O HF mantém uma cópia em parquet
-    (ex.: portuguese/test/0000.parquet) que se lê com pandas, sem script.
-    """
     from huggingface_hub import HfApi, hf_hub_download
 
     rev = "refs/convert/parquet"
@@ -115,14 +89,8 @@ def download(_args):
     print("\nConcluído. A partir daqui não é preciso Internet.")
 
 
-# -----------------------------------------------------------------------------
 # utilitários de avaliação
-# -----------------------------------------------------------------------------
 def llm_batch(texts, tier2, hints=None):
-    """Corre o LLM nos textos, com cache em disco. Devolve lista de {res, ms}.
-
-    hints: lista opcional de (label, confiança) do Tier 1 (modo revisor).
-    """
     RESULTS_DIR.mkdir(exist_ok=True)
     path = RESULTS_DIR / f"llm_cache_{LLM_FINGERPRINT}.jsonl"
     cache = {r["k"]: r for r in read_jsonl(path)} if path.exists() else {}
@@ -147,7 +115,6 @@ def llm_batch(texts, tier2, hints=None):
 
 
 def _present(y):
-    """Classes que existem nas etiquetas reais (o F1 macro faz-se só sobre estas)."""
     return [l for l in LABELS if l in set(y)]
 
 
@@ -270,10 +237,7 @@ def eval_sentiment(a):
     print(summary["report_cascade_default"])
     print(sweep_df.round(3).to_string(index=False))
 
-
-# -----------------------------------------------------------------------------
 # ironia (só LLM)
-# -----------------------------------------------------------------------------
 def eval_irony(a):
     rows = load_data(DATA_DIR / f"irony_{a.split}.jsonl", a.n, a.seed)
     texts = [r["text"] for r in rows]
@@ -298,10 +262,7 @@ def eval_irony(a):
         json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(m, ensure_ascii=False, indent=2))
 
-
-# -----------------------------------------------------------------------------
 # analyze: significância e complementaridade (usa results/predictions_<tag>.csv)
-# -----------------------------------------------------------------------------
 def _mf1(y, p):
     return f1_score(y, p, average="macro", labels=_present(y), zero_division=0)
 
@@ -311,7 +272,6 @@ def _ci(vals):
 
 
 def _mcnemar_exact(b, c):
-    """p-value exato (bilateral) do teste de McNemar a partir dos pares discordantes."""
     n = b + c
     if n == 0:
         return 1.0
@@ -385,10 +345,7 @@ def analyze(a):
         json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
-
-# -----------------------------------------------------------------------------
 # annotate: anotação interativa às cegas (não mostra nenhuma previsão do sistema)
-# -----------------------------------------------------------------------------
 def annotate(a):
     path = Path(a.path)
     path.parent.mkdir(exist_ok=True)
@@ -553,10 +510,7 @@ def figures(a):
     else:
         print("  (fig_ironia ignorada: corre `python run.py analyze --tag custom_hint` primeiro)")
 
-
-# -----------------------------------------------------------------------------
 # serve: interface web local (HTML + JS sem dependências externas, só biblioteca padrão)
-# -----------------------------------------------------------------------------
 def _results_payload():
     datasets = []
     for mpath in sorted(RESULTS_DIR.glob("metrics_*.json")):
@@ -651,16 +605,12 @@ def serve(a):
     finally:
         srv.server_close()
 
-
-# -----------------------------------------------------------------------------
 # predict (um texto)
-# -----------------------------------------------------------------------------
 def predict(a):
     r = Cascade(theta=a.theta, hint=a.hint or LLM_USE_HINT).predict(" ".join(a.text))
     print(json.dumps(asdict(r), ensure_ascii=False, indent=2))
 
 
-# -----------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -718,3 +668,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+"""CLI do projeto.
+
+  python run.py download                         # passo online, uma só vez
+  python run.py sentiment --dataset pt --n 300   # ablação + varrimento de θ
+  python run.py sentiment --dataset custom --path data/custom_pt_pt.jsonl
+  python run.py sentiment --dataset pt --n 300 --hint   # LLM como revisor do Tier 1
+  python run.py irony --n 300                    # ironia (tweet_eval, EN)
+  python run.py analyze --tag pt_tweets_hint     # IC bootstrap, McNemar e complementaridade
+  python run.py annotate                         # anota o teu dataset PT-PT, às cegas
+  python run.py figures                          # gráficos do relatório, a partir de results/
+  python run.py serve                            # interface web local (web/index.html), 100% offline
+  python run.py annotate --source textos.txt --path data\\real_pt_pt.jsonl  # anota textos de um .txt
+  python run.py predict "texto a analisar"       # cascata num texto
+
+As saídas do LLM ficam em cache (results/llm_cache_<hash>.jsonl), por isso se o
+Colab desligar basta repetir o comando. A cache invalida-se sozinha se mudares
+o modelo ou o prompt.
+"""
