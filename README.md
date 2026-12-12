@@ -118,13 +118,6 @@ Para validar o funcionamento 100% *offline*, basta desligar o acesso à rede e e
 - **Independente** (por omissão): o LLM classifica o texto sem ver a previsão do Tier 1.
 - **Revisor** (`--hint`): o LLM recebe a previsão e a confiança do Tier 1 e confirma ou corrige. Os resultados são guardados com o sufixo `_hint`. Para usar este modo por omissão na demo e no `predict`, define `LLM_USE_HINT = True` em `core.py` (ou passa `--hint` no CLI).
 
-## Empacotamento para entrega (Moodle)
-
-O arquivo `.zip` de submissão deve conter apenas o relatório em PDF (`IronAI_Relatorio_CLN.pdf`), o código-fonte, `README.md`, `requirements.txt` e os resultados leves (`results/*.png`, `*.csv`, `*.json`), respeitando o limite máximo de **10 MB**. Antes de gerar o `.zip`, remove:
-- `models/` (pesos dos modelos descarregados)
-- `results/llm_cache_*.jsonl` (ficheiros de cache)
-- `__pycache__/` e ficheiros auxiliares de compilação LaTeX (`.aux`, `.log`, `.out`, `.bbl`, `.blg`)
-
 ## Notas
 
 - O subconjunto `irony` do `tweet_eval` é em inglês: serve para avaliar a capacidade base do LLM na deteção de ironia, enquanto a ironia em português é avaliada no dataset PT-PT.
