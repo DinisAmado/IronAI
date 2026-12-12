@@ -1,6 +1,6 @@
 # IronAI — Cascata local de sentimento (PT) com ABSA e ironia
 
-Trabalho Final de CLN (UBI 2025/26). Sistema 100% *offline* em operação: um classificador pequeno (Tier 1, XLM-R) decide os casos fáceis e um LLM local quantizado (Tier 2, `llama.cpp`) trata os ambíguos, devolvendo sentimento por aspeto (ABSA), deteção de ironia e uma justificação curta em JSON restrito por gramática.
+Trabalho Final de CLN. Sistema 100% *offline* em operação: um classificador pequeno (Tier 1, XLM-R) decide os casos fáceis e um LLM local quantizado (Tier 2, `llama.cpp`) trata os ambíguos, devolvendo sentimento por aspeto (ABSA), deteção de ironia e uma justificação curta em JSON restrito por gramática.
 
 ## Estrutura do projeto
 
